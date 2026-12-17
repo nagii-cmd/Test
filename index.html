@@ -4,7 +4,7 @@
 ║  ZAR — بروتوكول الإصدار / VERSION PROTOCOL  (اقرأه أولاً)  ║
 ╚════════════════════════════════════════════════════════════╝
 ZAR_VERSION=1.2.8
-JALSA_VERSION=1.2.8  (سطر توافق: حتى تلتقط النسخ القديمة المثبتة التحديث)
+JALSA_VERSION=1.2.9  (سطر توافق: حتى تلتقط النسخ القديمة المثبتة التحديث)
 
 نظام الإصدار: MAJOR.MINOR.PATCH (ثلاثة أرقام صحيحة، بدون أصفار بادئة).
   PATCH (1.2.0 → 1.2.1): إصلاح أخطاء أو تعديل صغير.
@@ -3102,7 +3102,7 @@ else{const g=s.g,to=new V3(g.position.x+Math.sin(g.rotation.y)*.4,2.2,g.position
 {const d=((arA-ar.rotation.y+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;if(ar.visible&&Math.abs(d)>.003)_mv=1;ar.rotation.y+=d*K(.12);ar.position.y=1.66;}
 if(room&&G&&now-lastYw>130){const yy=+Math.max(-1,Math.min(1,yawO*.8)).toFixed(2),pp=+(-pitO*.8).toFixed(2);if(Math.abs(yy-sy)>.04||Math.abs(pp-sp)>.04){sy=yy;sp=pp;lastYw=now;room.presence({yw:yy,pt:pp})}}{const mq=G&&G.hp&&G.hp.md;TBL.visible=!(mq==="d"||mq==="j"||mq==="z"||mq==="v"||mq==="n"||mq==="x")}tdraw(now);if(window.__rt)__rt(t,dt);lamp.intensity=(window.__rtL||1);if(!(window.CRT&&CRT.on)&&!window.__jcwOn&&__shDirty(window.CIN&&CIN.on&&CIN.sc?CIN.sc:S,cam))R.shadowMap.needsUpdate=true;loop._mv=_mv;loop._mh=_mh;shakeUpd(now);if(!window.__jcwOn)R.render(window.CIN&&CIN.on&&CIN.sc?CIN.sc:S,cam);if(window.ZYT)ZYT.pos();if(J3.hid)J3.show()})();
 // ---- multiplayer
-const VER="1.2.8",VK={};let name=(()=>{try{return(localStorage.getItem("fg_name")||"").slice(0,12)}catch(e){return""}})(),hadHost=false,lastKey="",scored=-1,cur=null,isHost=false,code="",seed=0,adv=false,tG=0,tQ=0,tS=0,seen={},drank={},deadVis={},lastR="",fRdy=false,tR=0,gseed=null,lobT=0,kicked=false,pend=null,FE=0,WL=null,tE=0,lastRl=null,exs="",qx=null;
+const VER="1.2.9",VK={};let name=(()=>{try{return(localStorage.getItem("fg_name")||"").slice(0,12)}catch(e){return""}})(),hadHost=false,lastKey="",scored=-1,cur=null,isHost=false,code="",seed=0,adv=false,tG=0,tQ=0,tS=0,seen={},drank={},deadVis={},lastR="",fRdy=false,tR=0,gseed=null,lobT=0,kicked=false,pend=null,FE=0,WL=null,tE=0,lastRl=null,exs="",qx=null;
 let gT0=0,aloneT=0,endS=0,lastPN=0,wDone=-1,wPen=-1,wAcc=0,wTk=0,wBusy=0;
 const GEL=()=>gT0?performance.now()-gT0:0,gdone=hp=>GEL()>=hp.gt*1000-2000;
 function endLow(pl,hp,alive,now){if(!(hp.n0>=2&&alive.length<=1)){aloneT=0;return false}if(pl.length>=2)return true;if(!aloneT)aloneT=now;return now-aloneT>12000}
@@ -8215,7 +8215,7 @@ function navPaint(snap){const items=[["h",I.home,"الرئيسية"],["c",I.cin,
 if(!navEl._b){navEl.innerHTML='<i class="lg-ind" aria-hidden="true"></i>'+items.map(([k,ic,t])=>`<button class="lg-nb" data-k="${k}" onclick="LG.t('${k}')">${ic}<span>${t}</span></button>`).join("");navEl._b=1}
 navEl._k=cur;
 navEl.querySelectorAll(".lg-nb").forEach(b=>{const on=b.dataset.k===cur;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
-navInd(!snap&&navEl.classList.contains("on"))}
+navInd(!snap&&navEl.classList.contains("on"));window.JFORUM&&JFORUM.badge()}
 // Telegram-style sliding pill: stretches while travelling, then settles
 function navInd(anim){const ind=navEl.querySelector(".lg-ind"),b=navEl.querySelector(".lg-nb.on");if(!ind||!b)return;
 if(!anim||!ind._c)ind._c={};let g=ind._c[cur];if(!g){if(!b.offsetWidth)return;g=ind._c[cur]=[b.offsetLeft-4,b.offsetWidth]}const x=g[0],w=g[1];if(ind._an&&ind._x===x&&ind._w===w)return;let from=ind._x;
@@ -12413,6 +12413,17 @@ body:has(.jf-pg.on) #ov .lg-shell .jf-fab{opacity:0;pointer-events:none}
 #ov .lg-shell .jf-x .jf-i{width:16px;height:16px;margin:0;stroke-width:2.2;vertical-align:middle}
 #ov .lg-shell .jf-hn time .jf-i{width:11px;height:11px;margin:0;vertical-align:-1px}
 #ov .lg-shell .jf-tl .jf-i,#ov .lg-shell .jf-mb .jf-i{width:18px;height:18px;margin:0}</style>
+<style id="jf-freq-css">
+.jf-bdg{position:absolute;top:2px;right:calc(50% - 22px);min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:#ff3b30;color:#fff;font:800 10px/16px system-ui;font-style:normal;text-align:center;pointer-events:none;z-index:2}
+#ov .lg-shell .jf-tb .jf-bdg{top:4px;right:14px}
+#ov .lg-shell .jf-fq{display:flex;align-items:center;gap:8px;padding:8px 10px;margin:0 0 8px;border-radius:20px}
+#ov .lg-shell .jf-fqp{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none!important;border:0!important;box-shadow:none!important;color:inherit;font:inherit;text-align:start;padding:0}
+#ov .lg-shell .jf-fqp i{width:44px;height:44px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:rgba(255,255,255,.12);font-style:normal}
+#ov .lg-shell .jf-fqp img{width:100%;height:100%;object-fit:cover}
+#ov .lg-shell .jf-fqp b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ov .lg-shell .jf-fqb{flex:none;height:34px;padding:0 14px;border-radius:17px;border:0;background:rgba(255,255,255,.14);color:#fff;font:700 13px inherit}
+#ov .lg-shell .jf-fqb.ok{background:#2f9e5b}
+</style>
 <script id="zar-forum-js">
 /* v91 — Forum: posts, reactions, comments, polls. Text data → localStorage (fg_forum); image/video blobs → IndexedDB. */
 (function(){
@@ -12449,12 +12460,13 @@ function vtot(p){var n=0;if(p.pl)for(var k in p.pl.v)n++;return n}
 function sorted(){var a=posts.slice();a.sort(function(x,y){return y.ts-x.ts});return a.filter(function(x){return x.pn}).concat(a.filter(function(x){return!x.pn}))}
 /* ---- أصدقاء: البحث عن لاعب بالـID وعرض ملفه ---- */
 var frSeq=0,frP=null,frTab="a";
-function frHtml(){return'<form class="jf-fr jf-g" id="jfqf" data-a="fs" autocomplete="off"><input class="jf-pi" id="jfqi" inputmode="numeric" maxlength="8" enterkeyhint="search" placeholder="ادخل ID اللاعب" aria-label="ادخل ID اللاعب"><button class="jf-go" type="submit">بحث</button><p class="jf-err" id="jfqe" role="status"></p></form>'}
+function frHtml(){return'<form class="jf-fr jf-g" id="jfqf" data-a="fs" autocomplete="off"><input class="jf-pi" id="jfqi" inputmode="numeric" maxlength="8" enterkeyhint="search" placeholder="ادخل ID اللاعب" aria-label="ادخل ID اللاعب"><button class="jf-go" type="submit">بحث</button><p class="jf-err" id="jfqe" role="status"></p></form><div id="jfrl"></div>'}
 function frMsg(t){var e=$("#jfqe");if(e)e.textContent=t}
 function frNum(v){v=Math.floor(+v);return v>0&&isFinite(v)?v:0}
 function frSearch(){var i=$("#jfqi"),pid=String(i?i.value:"").replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).replace(/\D/g,""),n=++frSeq;
  if(!/^\d{8}$/.test(pid)){frMsg("الـID يتكون من 8 أرقام");return}
- frMsg("جارٍ البحث…");try{i.blur()}catch(e){}
+ try{i.blur()}catch(e){}frFetch(pid)}
+function frFetch(pid){var n=++frSeq;frMsg("جارٍ البحث…");
  vEnv().then(function(E){var F=E.F;
   function get(c,id){return vTmo(F.getDoc(F.doc(E.db,c,id)),15000).then(function(s){return s.exists()?s.data():null})}
   function opt(c,id){return get(c,id).catch(function(){return null})}
@@ -12463,8 +12475,34 @@ function frSearch(){var i=$("#jfqi"),pid=String(i?i.value:"").replace(/[٠-٩]/g
    return Promise.all([get("leaderboard",u),opt("grants",u),opt("players",u),opt("pick",u)]).then(function(r){if(!r[0])throw{code:"none"};return{pid:pid,uid:u,me:E.uid,lb:r[0],g:r[1]||{},pl:r[2],pick:r[3]}})})})
  .then(function(p){if(n!==frSeq||!$("#jfqf"))return;frMsg("");frOpen(p)},function(e){if(n!==frSeq)return;var c=String(e&&e.code||"").replace("firestore/","");console.warn("[ZAR friend]",e);
   frMsg(c==="none"?"لا يوجد لاعب بهذا الـID":c==="signin"?"سجّل دخولك بكوكل من الإعدادات أولاً":"تعذّر الاتصال، حاول مرة ثانية")})}
-function frList(me){try{var a=JSON.parse(lsg("fg_fr_"+me)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
-function frHas(p){return frList(p.me).some(function(x){return x.pid===p.pid})}
+/* طلبات الصداقة: freq/{to}_{from} ‏st:0 معلّق، 1 أصدقاء */
+var FQ={u:"",in:{},out:{},off:[],g:0,av:{},busy:{}};
+function frRel(u){var i=FQ.in[u],o=FQ.out[u];if(i&&i.st===1||o&&o.st===1)return"ok";return i?"in":o?"out":""}
+function frPend(){return Object.keys(FQ.in).map(function(k){return FQ.in[k]}).filter(function(x){return x.st===0}).sort(function(a,b){return b.t-a.t})}
+function frStop(){FQ.g++;FQ.off.forEach(function(f){f()});FQ.off=[]}
+function frListen(){if(!FQ.u||document.hidden||FQ.off.length)return;frStop();var g=FQ.g;
+ vEnv().then(function(E){if(g!==FQ.g||E.uid!==FQ.u)return;var F=E.F;
+  [["to","in","from"],["from","out","to"]].forEach(function(c){FQ.off.push(F.onSnapshot(F.query(F.collection(E.db,"freq"),F.where(c[0],"==",E.uid)),function(s){var o={};s.forEach(function(d){var x=d.data();o[x[c[2]]]=x});FQ[c[1]]=o;frDraw();frPaint()},function(e){console.warn("[ZAR freq]",e)}))})}).catch(function(){})}
+function frAuth(u){u=u||"";if(u!==FQ.u){frStop();FQ.u=u;FQ.in={};FQ.out={};frDraw()}frListen()}
+function frBadge(){var n=frPend().length;[$('#lgnav .lg-nb[data-k="f"]'),$('.jf-tb[data-s="fr"]')].forEach(function(b){if(!b)return;var e=$(".jf-bdg",b);if(!n){if(e)e.remove();return}if(!e){e=document.createElement("em");e.className="jf-bdg";e.setAttribute("data-nt","");b.appendChild(e)}e.textContent=n>99?"99+":n})}
+function frItem(u,pid,n,req){var av=FQ.av[u],src="";
+ if(av===undefined){FQ.av[u]=null;vEnv().then(function(E){return E.F.getDoc(E.F.doc(E.db,"leaderboard",u))}).then(function(s){FQ.av[u]=s.exists()&&s.data().av||[];frDraw()}).catch(function(){delete FQ.av[u]})}
+ if(av)try{src=window.JRbxAvatar.renderPortraitUrl(av)}catch(e){}
+ return'<div class="jf-fq jf-g"><button class="jf-fqp" data-fr="see" data-u="'+esc(u)+'" data-p="'+esc(pid)+'"><i>'+(src?'<img src="'+esc(src)+'" alt="">':esc(String(n).charAt(0)))+'</i><b data-nt>'+esc(n)+'</b></button>'+(req?'<button class="jf-fqb ok" data-fr="ok" data-u="'+esc(u)+'">موافقة</button><button class="jf-fqb" data-fr="no" data-u="'+esc(u)+'">رفض</button>':"")+'</div>'}
+function frDraw(){frBadge();var box=$("#jfrl");if(!box)return;var r=frPend(),f=[];
+ r=r.map(function(x){return frItem(x.from,x.fp,x.fn,1)});
+ Object.keys(FQ.in).forEach(function(u){var x=FQ.in[u];if(x.st===1)f.push(frItem(u,x.fp,x.fn))});
+ Object.keys(FQ.out).forEach(function(u){var x=FQ.out[u];if(x.st===1&&!(FQ.in[u]&&FQ.in[u].st===1))f.push(frItem(u,x.tp,x.tn))});
+ box.innerHTML=(r.length?'<div class="jf-sec">طلبات الصداقة</div>'+r.join(""):"")+(f.length?'<div class="jf-sec">أصدقائي</div>'+f.join(""):"")}
+function frAct(u,kind){if(FQ.busy[u])return;var p=frP;FQ.busy[u]=1;
+ vEnv().then(function(E){var F=E.F,mine=F.doc(E.db,"freq",E.uid+"_"+u);
+  if(kind==="ok")return vTmo(F.updateDoc(mine,{st:1}),15000);
+  if(kind==="no")return vTmo(F.deleteDoc(mine),15000);
+  var my=window.JID&&JID.myPid();if(!my||!p||p.uid!==u)throw{code:"nopid"};
+  return vTmo(F.setDoc(F.doc(E.db,"freq",u+"_"+E.uid),{from:E.uid,to:u,fp:my,fn:String(me()).slice(0,12),tp:p.pid,tn:frName(p),st:0,t:Date.now()}),15000).then(function(){toast("تم إرسال الطلب")})})
+ .catch(function(e){console.warn("[ZAR freq]",e);toast(e&&e.code==="nopid"?"معرّفك بعد ما جاهز، حاول بعد شوي":e&&e.code==="permission-denied"?"الطلبات غير مفعّلة (قواعد Firebase)":"تعذّر الاتصال، حاول مرة ثانية")})
+ .then(function(){delete FQ.busy[u];frPaint()})}
+function frRowClick(e){var b=e.target.closest("[data-fr]");if(!b)return;var a=b.dataset.fr,u=b.dataset.u;if(a==="see")frFetch(b.dataset.p);else frAct(u,a)}
 function frName(p){return cs(p.lb.n,12)||"لاعب"}
 function frAvatar(p){var u="";try{u=window.JRbxAvatar.renderPortraitUrl(Array.isArray(p.lb.av)?p.lb.av:[])}catch(e){}return u?'<img src="'+esc(u)+'" alt="">':'<span data-nt>'+esc(frName(p).charAt(0))+'</span>'}
 function frSpecial(a){return(Array.isArray(a)?a:[]).slice(0,50).filter(Boolean).map(function(x){var en=document.documentElement.classList.contains("j-en");return{n:x.n,t:cs(en?x.en||x.ar:x.ar||x.en,60)}}).filter(function(x){return x.t})}
@@ -12488,14 +12526,14 @@ function frBody(p){var lb=p.lb,h="";
   if(s.length)h+=frSec("ألقاب خاصة")+s.map(function(a){return frRow(esc(a.t),"",1)}).join("");
   if(!h)h=frNone("لا توجد ألقاب")}
  return h}
-function frBtn(p){var self=p.uid===p.me,has=!self&&frHas(p);return'<button class="jf-go" data-f="add"'+(self||has?" disabled":"")+'>'+(self?"هذا أنت":has?"تمت الإضافة":"إضافة صديق")+'</button>'}
+function frBtn(p){var self=p.uid===p.me,r=self?"":frRel(p.uid);return'<button class="jf-go" data-f="add"'+(self||r==="ok"||r==="out"?" disabled":"")+'>'+(self?"هذا أنت":r==="ok"?"أصدقاء":r==="out"?"تم إرسال الطلب":r==="in"?"موافقة على الطلب":"إضافة")+'</button>'}
 function frPaint(){var b=$("#jfpfb"),p=frP;if(!b||!p)return;var t=frTitle(p);
- b.innerHTML='<div class="jf-pfh"><div class="jf-pfa">'+frAvatar(p)+'</div><div class="jf-pfi"><b data-nt>'+esc(frName(p))+'</b>'+(t?'<small'+(t.sp?" data-nt":"")+'>'+esc(t.t)+'</small>':"")+frBtn(p)+'</div></div><div class="jf-pft">'
+ b.innerHTML='<div class="jf-pfh"><div class="jf-pfa">'+frAvatar(p)+'</div><div class="jf-pfi"><b data-nt>'+esc(frName(p))+'</b><small class="jf-pid" data-nt>ID: '+esc(p.pid)+'</small>'+(t?'<small'+(t.sp?" data-nt":"")+'>'+esc(t.t)+'</small>':"")+frBtn(p)+'</div></div><div class="jf-pft">'
   +[["a","إنجازات"],["s","إحصائيات"],["t","ألقاب"]].map(function(x){return'<button class="jf-tl'+(frTab===x[0]?" on":"")+'" data-f="'+x[0]+'" aria-pressed="'+(frTab===x[0])+'">'+x[1]+'</button>'}).join("")+'</div><div class="jf-pfs">'+frBody(p)+'</div>'}
 function frOpen(p){frP=p;frTab="a";frPaint();var c=$("#jfpf");c&&c.classList.add("on")}
 function frClose(){var c=$("#jfpf");if(c)c.classList.remove("on");frP=null}
 function frClick(e){if(e.target.id==="jfpf"){frClose();return}var b=e.target.closest("[data-f]");if(!b)return;var a=b.dataset.f;
- if(a==="x")frClose();else if(a==="add"){if(!frP||frP.uid===frP.me||frHas(frP))return;var l=frList(frP.me);l.push({pid:frP.pid,uid:frP.uid,n:frName(frP),ts:Date.now()});if(!wr("fg_fr_"+frP.me,JSON.stringify(l))){toast("تعذّر الحفظ");return}toast("تمت الإضافة");frPaint()}
+ if(a==="x")frClose();else if(a==="add"){if(!frP||frP.uid===frP.me)return;var r=frRel(frP.uid);if(!r||r==="in")frAct(frP.uid,r?"ok":"add")}
  else{frTab=a;frPaint()}}
 function frSheet(){return'<div class="jf-cmp jf-pf" id="jfpf" role="dialog" aria-modal="true" aria-label="ملف اللاعب"><div class="jf-cp"><div class="jf-ch"><b>ملف اللاعب</b><button class="jf-x" data-f="x" aria-label="إغلاق">'+IC.x+'</button></div><div id="jfpfb"></div></div></div>'}
 function toast(t){var o=$(".jf-ts");if(!o){o=document.createElement("div");o.className="jf-ts";o.setAttribute("role","status");document.body.appendChild(o)}o.textContent=t;void o.offsetWidth;o.classList.add("on");clearTimeout(tsT);tsT=setTimeout(function(){o.classList.remove("on")},2600)}
@@ -12556,7 +12594,7 @@ function hydrate(r){(r||document).querySelectorAll(".jf-md[data-mid]").forEach(f
  b.innerHTML=t==="v"?'<video controls playsinline preload="metadata" src="'+u+'"></video>':'<img alt="صورة المنشور" loading="lazy" src="'+u+'" data-a="zm">'})})}
 function locked(){return!(window.JFK&&JFK.ok())}
 function fab(){var f=$(".jf-fab");if(f)f.style.display=sort==="new"&&!locked()?"":"none"}
-function paint(fx){var l=$("#jfl");if(!l)return;fab();if(sort==="fr"){if(!l.querySelector("#jfqf"))l.innerHTML=frHtml();return}if(locked()){if(!l.querySelector("#fkIn"))l.innerHTML=JFK.html();return}var a=sorted();if(!a.length&&!booted){l.innerHTML='<div class="jf-ld" role="status" aria-live="polite"><i class="jf-sp" aria-hidden="true"></i><span>جارٍ تحميل المنتدى…</span></div>';return}l.innerHTML=banH()+(a.length?a.map(function(p){return cardH(p)}).join(""):'<div class="jf-em jf-g"><b>لا توجد منشورات بعد</b><small>اضغط + وكن أول من ينشر</small></div>');
+function paint(fx){var l=$("#jfl");if(!l)return;fab();if(sort==="fr"){if(!l.querySelector("#jfqf"))l.innerHTML=frHtml();frDraw();return}if(locked()){if(!l.querySelector("#fkIn"))l.innerHTML=JFK.html();return}var a=sorted();if(!a.length&&!booted){l.innerHTML='<div class="jf-ld" role="status" aria-live="polite"><i class="jf-sp" aria-hidden="true"></i><span>جارٍ تحميل المنتدى…</span></div>';return}l.innerHTML=banH()+(a.length?a.map(function(p){return cardH(p)}).join(""):'<div class="jf-em jf-g"><b>لا توجد منشورات بعد</b><small>اضغط + وكن أول من ينشر</small></div>');
  l.classList.remove("fx");if(fx){void l.offsetWidth;l.classList.add("fx")}hydrate(l);anim(l)}
 function bar(mv){fab();var b=$(".jf-bar");if(!b)return;b.dataset.s=sort;if(mv){var i=b.querySelector(".jf-ind");if(i&&i.animate&&!window.matchMedia("(prefers-reduced-motion:reduce)").matches)try{i.animate([{scale:"1 1"},{scale:"1.14 .92",offset:.4},{scale:"1 1"}],{duration:460,easing:"cubic-bezier(.25,1,.5,1)"})}catch(e){}}b.querySelectorAll(".jf-tb").forEach(function(t){var o=t.dataset.s===sort;t.classList.toggle("on",o);t.setAttribute("aria-selected",o)})}
 /* actions */
@@ -12675,7 +12713,7 @@ function importBk(){return new Promise(function(res){var i=document.getElementBy
     var tgt=ex||q;if(tgt.m){var mk=tgt.m.k,e=md[mk];if(e&&typeof e.d==="string")jobs.push(mget(mk).then(function(b){if(b)return;var bl=d2b(e.d);if(bl)return mput(mk,bl)}))}});
    Promise.all(jobs).then(function(){if(!save()){res("تعذّر الحفظ، مساحة التخزين ممتلئة");return}paint(false);res(add?"تم استرجاع "+add+" منشور":"لا توجد منشورات جديدة")}).catch(function(){res("تعذّر الاسترجاع")})};
   r.readAsText(f)};i.click()})}
-function wire(){var pf=$("#jfpf");if(pf&&!pf._w){pf._w=1;pf.addEventListener("click",frClick)}var l=$("#jf");if(!l||l._w)return;l._w=1;l.addEventListener("click",onClick);l.addEventListener("submit",onSubmit);
+function wire(){var pf=$("#jfpf");if(pf&&!pf._w){pf._w=1;pf.addEventListener("click",frClick)}var l=$("#jf");if(!l||l._w)return;l._w=1;l.addEventListener("click",onClick);l.addEventListener("click",frRowClick);l.addEventListener("submit",onSubmit);
  var sh=l.closest(".lg-shell")||document;var c=$("#jfc",sh),f=$(".jf-fab",sh);f&&f.addEventListener("click",onClick);
  c&&c.addEventListener("click",onCmpClick);var pg=$("#jfpg",sh);if(pg){pg.addEventListener("click",function(e){if(e.target.closest("[data-g=bk]"))closePg();else onClick(e)});pg.addEventListener("submit",onSubmit)}var lb=$("#jflb",sh);lb&&lb.addEventListener("click",onCmpClick);var mo=$("#jfm",sh);mo&&mo.addEventListener("click",onModClick);
  c&&c.addEventListener("input",function(e){if(e.target.closest(".jf-pb"))syncP();er("")});
@@ -12804,8 +12842,9 @@ function nStop(){if(!nS.on)return;nS.on=0;if(nOff){nOff();nOff=null}clearInterva
 function jfVis(){var e=document.getElementById("jf"),s=document.getElementById("st");/* Persistent Tabs Nav */return !!e&&e.getClientRects().length>0&&!e.closest(".lg-off,.lg-out")&&!(s&&s.style.display==="flex")}
 function nChk(){var h=document.hidden;if(h||!jfVis()){if(++nS.hid>=(h?8:2))nStop();return}nS.hid=0;
  nS.ls.forEach(function(L){if(!L.up&&!L.dead&&L.tries>7)L.stop()});if(nS.ls.every(function(L){return L.dead}))nStop()}
-document.addEventListener("visibilitychange",function(){if(!document.hidden)nStart()});
+document.addEventListener("visibilitychange",function(){if(document.hidden)frStop();else{nStart();frListen()}});
 window.JFORUM={
+  frAuth:frAuth,badge:frBadge,
  html:function(){return'<div class="jf" id="jf"><div class="jf-bar" data-s="'+sort+'" role="tablist" aria-label="فرز المنتدى"><i class="jf-ind" aria-hidden="true"></i><button class="jf-tb" role="tab" data-a="tab" data-s="new">منتدى</button><button class="jf-tb" role="tab" data-a="tab" data-s="fr">أصدقاء</button></div><div class="jf-list" id="jfl">'+(sort==="fr"?frHtml():locked()?JFK.html():'<div class="jf-ld" role="status" aria-live="polite"><i class="jf-sp" aria-hidden="true"></i><span>جارٍ تحميل المنتدى…</span></div>')+'</div></div>'},
  extra:extra,
  exportBk:exportBk,importBk:importBk,
@@ -13028,7 +13067,7 @@ function onAuth(u){
  if(outPend){outPend=false;wr("fg_gout","0");if(u){try{fb.A.signOut(fb.auth)}catch(e){}return}} /* خرج وهو أوفلاين: نكمل الخروج من Firebase أول ما يشتغل */
  var was=user&&user.uid;user=u||null;wr("fg_gsess",user?"1":"0");wr("fg_gredir","0");
  if(user){wr("fg_gprof",JSON.stringify({d:user.displayName||"",e:user.email||"",p:user.photoURL||""}));mirSave();setTimeout(mirSave,2500)}else{try{localStorage.removeItem("fg_gprof")}catch(e){}if(mirRestored){mirRestored=0;mirClear()}}
-authDone();try{window.JID&&JID.auth(user)}catch(e){}render();if(!user&&was&&!del){setTimeout(function(){try{location.reload()}catch(e){}},150)}
+authDone();try{window.JID&&JID.auth(user)}catch(e){}try{window.JFORUM&&JFORUM.frAuth(user&&user.uid)}catch(e){}render();if(!user&&was&&!del){setTimeout(function(){try{location.reload()}catch(e){}},150)}
  if(!user){cloud=null;cloudRk=null;lastH="";lastLb="";pulled="";lastErr="";if(tick){clearInterval(tick);tick=0}return}
  if(was!==user.uid||!cloud)link();
  if(!tick)tick=setInterval(function(){if(!document.hidden)check(false)},45000)
@@ -13686,7 +13725,7 @@ function cinIs(pid,cb){pid=String(pid||"");if(me&&me.test&&pid===TPID)return tru
  X().load().then(function(){return get("cinmods",pid)}).then(function(d){CM[pid]=!!d},function(e){setTimeout(function(){delete CMQ[pid]},30000)}).then(function(){if(CM[pid]===undefined)return;var a=CMW[pid]||[];delete CMW[pid];a.forEach(function(f){try{f(CM[pid])}catch(x){}})});
  return undefined}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)refresh(false)});
-window.JID={isTest:tst,cinMod:cinMod,cinIs:cinIs,auth:auth,refresh:refresh,purge:purge,card:card,copy:copy,panel:panel,panelHtml:panelHtml,act:act,type:type,wear:wear,titleInfo:titleInfo,titlesHtml:titlesHtml,
+window.JID={myPid:function(){return me?me.pid:""},isTest:tst,cinMod:cinMod,cinIs:cinIs,auth:auth,refresh:refresh,purge:purge,card:card,copy:copy,panel:panel,panelHtml:panelHtml,act:act,type:type,wear:wear,titleInfo:titleInfo,titlesHtml:titlesHtml,
  titleIds:function(){return me?me.g.titles.map(function(t){return t.n}):[]},pickTitle:pickTitle,loadPicks:loadPicks,lbTt:function(uid,tt){return picks[uid]||tt},
  achHtml:achHtml,isStaff:isStaff,testCode:testCode,ttHex:ttHex,staffWrite:staffWrite,forumWatch:forumWatch,roleName:function(r){return RN[r]||""},skins:SKINS};
 })();
