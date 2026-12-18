@@ -3,8 +3,8 @@
 ╔════════════════════════════════════════════════════════════╗
 ║  ZAR — بروتوكول الإصدار / VERSION PROTOCOL  (اقرأه أولاً)  ║
 ╚════════════════════════════════════════════════════════════╝
-ZAR_VERSION=1.6.10
-JALSA_VERSION=1.6.10  (سطر توافق: حتى تلتقط النسخ القديمة المثبتة التحديث)
+ZAR_VERSION=1.6.12
+JALSA_VERSION=1.6.12  (سطر توافق: حتى تلتقط النسخ القديمة المثبتة التحديث)
 
 نظام الإصدار: MAJOR.MINOR.PATCH (ثلاثة أرقام صحيحة، بدون أصفار بادئة).
   PATCH (1.2.0 → 1.2.1): إصلاح أخطاء أو تعديل صغير.
@@ -3428,7 +3428,7 @@ else{const g=s.g,to=new V3(g.position.x+Math.sin(g.rotation.y)*.4,2.2,g.position
 {const d=((arA-ar.rotation.y+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;if(ar.visible&&Math.abs(d)>.003)_mv=1;ar.rotation.y+=d*K(.12);ar.position.y=1.66;}
 if(room&&G&&now-lastYw>130){const yy=+Math.max(-1,Math.min(1,yawO*.8)).toFixed(2),pp=+(-pitO*.8).toFixed(2);if(Math.abs(yy-sy)>.04||Math.abs(pp-sp)>.04){sy=yy;sp=pp;lastYw=now;room.presence({yw:yy,pt:pp})}}{const mq=G&&G.hp&&G.hp.md;TBL.visible=!(mq==="d"||mq==="j"||mq==="z"||mq==="v"||mq==="n"||mq==="x")}tdraw(now);if(window.__rt)__rt(t,dt);lamp.intensity=(window.__rtL||1);if(!(window.CRT&&CRT.on)&&!window.__jcwOn&&__shDirty(window.CIN&&CIN.on&&CIN.sc?CIN.sc:S,cam))R.shadowMap.needsUpdate=true;loop._mv=_mv;loop._mh=_mh;shakeUpd(now);if(!window.__jcwOn)R.render(window.CIN&&CIN.on&&CIN.sc?CIN.sc:S,cam);if(window.ZYT)ZYT.pos();if(J3.hid)J3.show()})();
 // ---- multiplayer
-const VER="1.6.10",VK={};let name=(()=>{try{return(localStorage.getItem("fg_name")||"").slice(0,12)}catch(e){return""}})(),hadHost=false,lastKey="",scored=-1,cur=null,isHost=false,code="",seed=0,adv=false,tG=0,tQ=0,tS=0,seen={},drank={},deadVis={},lastR="",fRdy=false,tR=0,gseed=null,lobT=0,kicked=false,pend=null,FE=0,WL=null,tE=0,lastRl=null,exs="",qx=null;
+const VER="1.6.12",VK={};let name=(()=>{try{return(localStorage.getItem("fg_name")||"").slice(0,12)}catch(e){return""}})(),hadHost=false,lastKey="",scored=-1,cur=null,isHost=false,code="",seed=0,adv=false,tG=0,tQ=0,tS=0,seen={},drank={},deadVis={},lastR="",fRdy=false,tR=0,gseed=null,lobT=0,kicked=false,pend=null,FE=0,WL=null,tE=0,lastRl=null,exs="",qx=null;
 let gT0=0,aloneT=0,endS=0,lastPN=0,wDone=-1,wPen=-1,wAcc=0,wTk=0,wBusy=0;
 const GEL=()=>gT0?performance.now()-gT0:0,gdone=hp=>GEL()>=hp.gt*1000-2000;
 function endLow(pl,hp,alive,now){if(!(hp.n0>=2&&alive.length<=1)){aloneT=0;return false}if(pl.length>=2)return true;if(!aloneT)aloneT=now;return now-aloneT>12000}
@@ -5686,7 +5686,7 @@ if(!VM()&&(MS||on))release();
 route();Object.keys(VC).forEach(k=>{const c=VC[k];if(c._a){const m=!hear(k);if(c._a.muted!==m)c._a.muted=m}});place();return cj}
 b.onclick=()=>{if(lk()||DEAF())return;if(AX&&AX.state==="suspended")AX.resume();mic(!on);kick()};
 const pubHf=()=>{try{const v=HO?1:0;if(HF===v)return;if(RMX()&&RMX().presence){HF=v;RMX().presence({hf:v})}}catch(e){}};
-window.JHP={deaf:()=>DEAF(),forced:()=>NF(),toggle(){if(NF()||!VM())return;HO=!HO;if(HO&&(on||MS))mic(0,1);pubHf();try{tick()}catch(e){}kick()}};
+window.JHP={deaf:()=>DEAF(),forced:()=>NF(),spk(k){const c=VC[k];return !!c&&performance.now()-(c._sp||0)<350},toggle(){if(NF()||!VM())return;HO=!HO;if(HO&&(on||MS))mic(0,1);pubHf();try{tick()}catch(e){}kick()}};
 window.addEventListener("online",()=>{kick();if(PF&&UW&&VM()&&can()&&!DEAF()&&!MS&&!AQ)mic(1,1)});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){kick();if(PF&&UW&&VM()&&can()&&!DEAF()&&!MS&&!AQ)mic(1,1)}});
 if(navigator.mediaDevices&&navigator.mediaDevices.addEventListener)navigator.mediaDevices.addEventListener("devicechange",()=>{if(PF&&UW&&VM()&&can()&&!DEAF()&&(!MS||!MS.active)&&!AQ)mic(1,1)});
@@ -5703,7 +5703,7 @@ const lk=()=>{try{if(!MF()||!G.hp)return false;const st=G.hp.state;if(st!=="mnig
 const voicePairAllowed=id=>{try{if(!MF()||(G.hp&&G.hp.state==="lobby"))return true;/* Keep calls alive for the whole match; sender silence + receiver mute enforce who hears whom (no teardown every phase). */const hp=G.hp;if(!/^m(role|night|morn|day|def|vote|res|boy)$/.test(hp.state))return false;const rr=rm||RMX(),p=rr&&rr.pr&&rr.pr(),me=p&&p.id;return!!(me&&mInfo(hp,me)&&mInfo(hp,id))}catch(e){return false}};
 let FW=0;const fneed=()=>{try{return !!(on&&LA)||Object.keys(VC).length>0||b.classList.contains("talk")||seats.some(s=>(s._mk&&s._mk.visible)||(s._zg&&s._zg.visible))}catch(e){return true}};window.__jFW=()=>{if(!FW)FW=requestAnimationFrame(frame)};function frame(){FW=0;if(!fneed())return;FW=requestAnimationFrame(frame);const now=performance.now();
 Object.keys(VC).forEach(k=>{const c=VC[k];if(c._a){const m_=!hear(k);if(c._a.muted!==m_)c._a.muted=m_}if(c._an){const l=lvl(c._an,c._u);if(l>.02)c._sp=now;c._l=l}});
-if(on&&LA&&lvl(LA,LB)>.02)LS=now;b.classList.toggle("talk",on&&now-LS<300);
+if(on&&LA&&lvl(LA,LB)>.02)LS=now;b.classList.toggle("talk",on&&now-LS<300);if(window.__jCS)window.__jCS();
 try{if(!G||!G.pl)return;G.pl.forEach((p,i)=>{const s=seats[i];if(!s)return;const c=VC[p.peer],sp=!!c&&now-(c._sp||0)<350&&!(c._a&&c._a.muted);let m=s._mk;
 if(window.CIN&&CIN.on){if(m)m.visible=false;if(CIN.glow)CIN.glow(s,sp);return}if(!m){if(!sp)return;m=s._mk=mk3();s.g.add(m)}
 m._o+=((sp?1:0)-m._o)*.25;m.material.opacity=m._o;m.visible=m._o>.02;const z=.85+Math.min(.4,((c&&c._l)||0)*3);m.scale.set(z,z,1);m.position.y=(s._jt?4.4:3.9)+Math.sin(now/200)*.04})}catch(e){}}window.__jFW();
@@ -12789,42 +12789,44 @@ html body #jfch#jfch .jf-chm.srf .jf-chc{animation:jfsrf 1s ease-out 1}
 @keyframes jfsrf{0%,45%{box-shadow:0 0 0 3px rgba(255,214,10,.85)}100%{box-shadow:0 0 0 3px rgba(255,214,10,0)}}
 /* Private voice-call interfaces: isolated visuals over the existing call controller. */
 html body.jf-private-call #ov{visibility:hidden!important}
-html body #jfcall.jf-call{position:fixed;inset:0;z-index:calc(var(--z-modal,1000) + 40);display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 24px) calc(env(safe-area-inset-right,0px) + 20px) calc(env(safe-area-inset-bottom,0px) + 24px) calc(env(safe-area-inset-left,0px) + 20px);overflow:auto;background:radial-gradient(circle at 50% 20%,#203a46 0,#101a24 38%,#080b11 78%);color:#fff;font-family:inherit;overscroll-behavior:contain;isolation:isolate}
-html body #jfcall .jf-call-card{display:flex;flex-direction:column;align-items:center;box-sizing:border-box;width:min(100%,420px);text-align:center}
-html body #jfcall .jf-call-av{display:grid;place-items:center;width:132px;height:132px;margin-bottom:22px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(255,255,255,.08);box-shadow:0 18px 60px rgba(0,0,0,.35);transition:opacity .2s,border-color .2s,box-shadow .2s}
-html body #jfcall .jf-call-av .jf-cha{display:grid;place-items:center;width:116px;height:116px;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.12);font-size:46px;font-weight:700}
+html body #jfcall.jf-call{position:fixed;inset:0;z-index:calc(var(--z-modal,1000) + 40);display:flex;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 8px) calc(env(safe-area-inset-right,0px) + 14px) calc(env(safe-area-inset-bottom,0px) + 14px) calc(env(safe-area-inset-left,0px) + 14px);overflow:hidden;background:#000;color:#fff;font-family:inherit;overscroll-behavior:contain;isolation:isolate}
+html body #jfcall .jf-call-card{display:flex;flex-direction:column;box-sizing:border-box;width:min(100%,560px);height:100%;margin:0 auto;text-align:center}
+html body #jfcall .jf-call-head{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:64px;padding:6px 0 10px}
+html body #jfcall .jf-call-tiles{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:12px}
+html body #jfcall .jf-call-tile{--tc:#620a21;position:relative;flex:1 1 0;min-width:0;min-height:0;display:grid;place-items:center;box-sizing:border-box;border:5px solid transparent;border-radius:30px;background:var(--tc);transition:background-color .35s,border-color .15s,box-shadow .15s}
+html body #jfcall .jf-call-tile.jf-call-tile-p[data-w=wait]{background:#77848b}
+html body #jfcall .jf-call-tile.talk{border-color:#1fa45a;box-shadow:inset 0 0 0 4px #000}
+html body #jfcall .jf-call-av{display:grid;place-items:center;width:clamp(76px,24vw,128px);height:clamp(76px,24vw,128px);border-radius:50%;overflow:hidden;background:rgba(255,255,255,.14)}
+html body #jfcall .jf-call-av .jf-cha{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;background:transparent;font-size:40px;font-weight:700}
 html body #jfcall .jf-call-av img{width:100%;height:100%;object-fit:cover}
-html body #jfcall[data-status=calling] .jf-call-av{animation:jfCallPulse 2s ease-out infinite}
-html body #jfcall[data-status=active] .jf-call-av{border-color:rgba(78,211,153,.55);box-shadow:0 0 0 7px rgba(78,211,153,.08),0 18px 60px rgba(0,0,0,.35)}
-html body #jfcall .jf-call-name{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:27px;line-height:1.3}
-html body #jfcall .jf-call-status{margin-top:9px;color:rgba(255,255,255,.68);font-size:16px}
+html body #jfcall[data-status=calling] .jf-call-tile-p .jf-call-av{animation:jfCallPulse 2s ease-out infinite}
+html body #jfcall .jf-call-name,html body #jfcall .jf-call-tn{position:absolute;left:12px;right:12px;bottom:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:600;color:rgba(255,255,255,.82)}
+html body #jfcall .jf-call-status{color:rgba(255,255,255,.68);font-size:15px}
 html body #jfcall[data-status=declined] .jf-call-status,html body #jfcall[data-status=missed] .jf-call-status,html body #jfcall[data-status=timeout] .jf-call-status,html body #jfcall[data-status=expired] .jf-call-status,html body #jfcall[data-status=failed] .jf-call-status,html body #jfcall[data-status=error] .jf-call-status{color:#ff9aa5}
 html body #jfcall[data-status=ended] .jf-call-status,html body #jfcall[data-status=remote] .jf-call-status{color:rgba(255,255,255,.82)}
-html body #jfcall.terminal .jf-call-av{animation:none;opacity:.72}
-html body #jfcall .jf-call-time{margin-top:12px;font-size:30px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:1px}
-html body #jfcall .jf-call-room{margin-top:12px;color:rgba(255,255,255,.42);font-size:12px;letter-spacing:.4px}
-html body #jfcall .jf-call-controls{display:flex;align-items:flex-start;justify-content:center;gap:34px;margin-top:54px}
+html body #jfcall.terminal .jf-call-tile{opacity:.72}
+html body #jfcall .jf-call-time{font-size:24px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:1px}
+html body #jfcall .jf-call-room{color:rgba(255,255,255,.42);font-size:12px;letter-spacing:.4px}
+html body #jfcall .jf-call-controls{flex:none;display:flex;align-items:flex-start;justify-content:center;gap:26px;margin-top:12px}
 html body #jfcall .jf-call-controls button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;box-sizing:border-box;width:82px;min-height:88px;margin:0;padding:0;border:0!important;border-radius:22px!important;background:transparent!important;box-shadow:none!important;color:#fff!important;font:inherit!important;font-size:12px!important;font-weight:500!important;text-shadow:none!important;filter:none!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
 html body #jfcall .jf-call-controls button::before,html body #jfcall .jf-call-controls button::after{content:none!important;display:none!important}
 html body #jfcall .jf-call-controls button:disabled{cursor:default;opacity:.42}
 html body #jfcall .jf-call-controls svg{box-sizing:border-box;width:58px;height:58px;padding:16px;border-radius:50%;background:rgba(255,255,255,.13);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:background .2s,color .2s,filter .2s}
-html body #jfcall .jf-call-controls .jf-call-mute.on svg{background:#fff;color:#17232d}
+html body #jfcall .jf-call-controls .jf-call-mute.on svg,html body #jfcall .jf-call-controls .jf-call-deaf.on svg{background:#fff;color:#17232d}
+html body #jfcall .jf-call-controls .jf-call-deaf .jf-call-sl{display:none}
+html body #jfcall .jf-call-controls .jf-call-deaf.off .jf-call-sl{display:block}
 html body #jfcall .jf-call-controls .jf-call-end svg{background:#e5384f;transform:rotate(135deg)}
 html body #jfcall .jf-call-controls button:active:not(:disabled) svg{filter:brightness(.82)}
 html body #jfcall .jf-call-controls button:focus-visible{outline:0}
 html body #jfcall .jf-call-controls button:focus-visible svg{outline:3px solid rgba(255,255,255,.8);outline-offset:3px}
 @keyframes jfCallPulse{0%{box-shadow:0 0 0 0 rgba(108,211,190,.28),0 18px 60px rgba(0,0,0,.35)}70%{box-shadow:0 0 0 24px rgba(108,211,190,0),0 18px 60px rgba(0,0,0,.35)}100%{box-shadow:0 0 0 0 rgba(108,211,190,0),0 18px 60px rgba(0,0,0,.35)}}
-html[data-screen=mobile-landscape] body #jfcall.jf-call{align-items:flex-start;padding-top:calc(env(safe-area-inset-top,0px) + 12px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}
-html[data-screen=mobile-landscape] body #jfcall .jf-call-av{width:82px;height:82px;margin-bottom:8px}
-html[data-screen=mobile-landscape] body #jfcall .jf-call-av .jf-cha{width:72px;height:72px;font-size:28px}
-html[data-screen=mobile-landscape] body #jfcall .jf-call-name{font-size:21px}
-html[data-screen=mobile-landscape] body #jfcall .jf-call-status{margin-top:3px;font-size:13px}
-html[data-screen=mobile-landscape] body #jfcall .jf-call-time{margin-top:4px;font-size:22px}
-html[data-screen=mobile-landscape] body #jfcall .jf-call-room{margin-top:4px}
-html[data-screen=mobile-landscape] body #jfcall .jf-call-controls{margin-top:14px}
+html[data-screen=mobile-landscape] body #jfcall .jf-call-head{min-height:0;padding:2px 0 6px;flex-direction:row;gap:12px}
+html[data-screen=mobile-landscape] body #jfcall .jf-call-tiles{flex-direction:row;gap:10px}
+html[data-screen=mobile-landscape] body #jfcall .jf-call-av{width:64px;height:64px}
+html[data-screen=mobile-landscape] body #jfcall .jf-call-controls{margin-top:6px;gap:18px}
 html[data-screen=mobile-landscape] body #jfcall .jf-call-controls button{min-height:70px}
 html[data-screen=mobile-landscape] body #jfcall .jf-call-controls svg{width:46px;height:46px;padding:12px}
-html[data-screen=tablet] body #jfcall .jf-call-card,html[data-screen=desktop] body #jfcall .jf-call-card{width:440px}
+html[data-screen=tablet] body #jfcall .jf-call-card,html[data-screen=desktop] body #jfcall .jf-call-card{width:560px}
 html[data-screen=desktop] body #jfcall .jf-call-controls button{width:78px}
 /* Incoming voice calls: one full-screen view outside rooms, one compact non-destructive banner inside rooms. */
 html body.jf-incoming-open{overflow:hidden!important}
@@ -13152,6 +13154,19 @@ html body #jfch#jfch .jf-dlc button.jf-dlb:active{filter:brightness(.8)}
 .jf-mnc[dir=rtl] .jf-mnr svg.cv,.jf-mnc[dir=rtl] .jf-mnr svg.bk{transform:scaleX(-1)}
 @media (prefers-reduced-motion:reduce){.jf-mnc,.jf-mnb{animation:none!important;transition:none!important}}
 html body #jfch#jfch:not(.grp) .jf-chm>.jf-chc{max-width:80%}
+html body #jfch#jfch.grp.dm .jf-chl{gap:6px}
+html body #jfch#jfch.grp.dm .jf-chm{justify-content:flex-start;align-items:stretch;gap:0}
+html body #jfch#jfch.grp.dm .jf-chm.me{justify-content:flex-end}
+html.j-en body #jfch#jfch.grp.dm .jf-chm{justify-content:flex-end}
+html.j-en body #jfch#jfch.grp.dm .jf-chm.me{justify-content:flex-start}
+html body #jfch#jfch.grp.dm .jf-chm.cont{margin-top:0}
+html body #jfch#jfch.grp.dm .jf-chm.rpl::before{content:none}
+html body #jfch#jfch.grp.dm .jf-chm .jf-chc{width:fit-content;max-width:80%;border-radius:19px}
+html body #jfch#jfch.grp.dm .jf-chm .jf-chc:not(.zv):not(.gf):not(:has(.jf-chmd)){background:rgba(255,255,255,.12)!important}
+html body #jfch#jfch.grp.dm .jf-chm.me .jf-chc:not(.zv):not(.gf):not(:has(.jf-chmd)){background:#0a7cff!important}
+html body #jfch#jfch.grp.dm .jf-chc>span{padding:9px 13px}
+html body #jfch#jfch.grp.dm .jf-chc .jf-chw,html body #jfch#jfch.grp.dm .jf-chc .jf-chedt{padding-left:13px;padding-right:13px}
+html body #jfch#jfch.grp.dm .jf-chc .jf-chq{margin:6px 6px 0}
 /* ===== Task 5: friend profile page ===== */
 html body #jfch#jfch .jf-prof{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;box-sizing:border-box;background:var(--c-0b0b10,#0b0b10);color:#fff;direction:ltr;transform:translateX(100%);transition:transform .22s cubic-bezier(.22,1,.36,1)}
 html body #jfch#jfch .jf-prof.on{transform:none}
@@ -14283,12 +14298,29 @@ function chCallDraw(s){
  tm.textContent=s.startedAt?chCallTime(s):"";tm.hidden=!s.startedAt;
  rm.textContent=s.code?chT("غرفة خاصة · ","Private room · ")+s.code:"";rm.hidden=!s.code;
  mb.disabled=!chCallMicReady(s,mic);mb.setAttribute("aria-busy",s.micBusy?"true":"false");mb.setAttribute("aria-pressed",on?"true":"false");mb.setAttribute("aria-label",on?chT("كتم المايك","Mute microphone"):chT("تشغيل المايك","Turn on microphone"));
- $(".jf-call-mic-label",e).textContent=on?chT("المايك يعمل","Mic on"):chT("المايك مكتوم","Mic off");mb.classList.toggle("on",on)
+ $(".jf-call-mic-label",e).textContent=on?chT("المايك يعمل","Mic on"):chT("المايك مكتوم","Mic off");mb.classList.toggle("on",on);chCallSide(s,e)
 }
+/* Headphones (existing JHP deafen), peer tile grey until connected, green ring on whoever is talking. No timers: driven by chCallDraw and the existing voice frame loop. */
+function chCallHpReady(s){return !!(CH_CALL===s&&!s.ending&&s.room&&chCallRoom()===s.room&&window.JHP&&typeof window.JHP.toggle==="function"&&!window.JHP.forced())}
+function chCallSide(s,e){
+ var pt=$(".jf-call-tile-p",e),db=$(".jf-call-deaf",e),dd=!!(window.JHP&&window.JHP.deaf&&window.JHP.deaf());
+ if(pt)pt.setAttribute("data-w",s.status==="active"?"":"wait");
+ if(db){db.disabled=!chCallHpReady(s);db.classList.toggle("on",!dd);db.classList.toggle("off",dd);db.setAttribute("aria-pressed",dd?"true":"false");db.setAttribute("aria-label",dd?chT("تشغيل السماعة","Turn on headphones"):chT("إغلاق السماعة","Mute headphones"));$(".jf-call-hp-label",e).textContent=dd?chT("السماعة مغلقة","Headphones off"):chT("السماعة تعمل","Headphones on")}
+ chCallTalk(s)
+}
+function chCallTalk(s){
+ var e=s&&s.el;if(!e||CH_CALL!==s)return;var a=$(".jf-call-tile-p",e),m=$(".jf-call-tile-m",e),mic=document.getElementById("vcb"),live=!s.ending;
+ var pe=!!(live&&s.status==="active"&&s.remotePeer&&window.JHP&&window.JHP.spk&&window.JHP.spk(s.remotePeer)),me=!!(live&&mic&&mic.classList.contains("talk"));
+ if(a&&a.classList.contains("talk")!==pe)a.classList.toggle("talk",pe);
+ if(m&&m.classList.contains("talk")!==me)m.classList.toggle("talk",me)
+}
+window.__jCS=function(){if(CH_CALL&&CH_CALL.el)chCallTalk(CH_CALL)};
 function chCallUI(s){
  chCallAlertStop(s);var old=document.getElementById("jfcall");if(old)old.remove();var inc=document.getElementById("jfincoming");if(inc)inc.remove();s.incomingEl=null;document.body.classList.remove("jf-incoming-open");
  var e=document.createElement("div");e.id="jfcall";e.className="jf-call";e.dir=chT("rtl","ltr");e.setAttribute("data-nt","");e.setAttribute("role","dialog");e.setAttribute("aria-modal","true");e.setAttribute("aria-label",chT("مكالمة صوتية خاصة","Private voice call"));e.setAttribute("aria-describedby","jfcall-status");
- e.innerHTML='<div class="jf-call-card"><div class="jf-call-av" id="jfcall-avatar">'+chAv(s.friendId,s.friendName)+'</div><b class="jf-call-name" id="jfcall-name" dir="auto"></b><span class="jf-call-status" id="jfcall-status" role="status" aria-live="polite" aria-atomic="true"></span><strong class="jf-call-time" id="jfcall-time" dir="ltr" hidden></strong><small class="jf-call-room" id="jfcall-room" dir="ltr" hidden></small><div class="jf-call-controls"><button type="button" class="jf-call-mute" id="jfcall-mute" data-nt aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg><span class="jf-call-mic-label"></span></button><button type="button" class="jf-call-end" id="jfcall-end" data-nt aria-label="'+chT("إنهاء المكالمة","End call")+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>'+chT("إنهاء المكالمة","End call")+'</span></button></div></div>';
+ var mn="",pc=["#123f5c","#14503a","#40295f","#5a3b10","#0f4a4f","#4a1f4a"],hh=0,kk=String(s.friendId||""),ii;try{mn=localStorage.getItem("fg_name")||""}catch(x){}for(ii=0;ii<kk.length;ii++)hh=(hh*31+kk.charCodeAt(ii))|0;
+ e.innerHTML='<div class="jf-call-card"><div class="jf-call-head"><span class="jf-call-status" id="jfcall-status" role="status" aria-live="polite" aria-atomic="true"></span><strong class="jf-call-time" id="jfcall-time" dir="ltr" hidden></strong><small class="jf-call-room" id="jfcall-room" dir="ltr" hidden></small></div><div class="jf-call-tiles"><div class="jf-call-tile jf-call-tile-p" data-w="wait"><div class="jf-call-av" id="jfcall-avatar">'+chAv(s.friendId,s.friendName)+'</div><b class="jf-call-name" id="jfcall-name" dir="auto"></b></div><div class="jf-call-tile jf-call-tile-m"><div class="jf-call-av" id="jfcall-avatar-me">'+chAv(FQ.u,mn||"?")+'</div><b class="jf-call-tn">'+chT("أنت","You")+'</b></div></div><div class="jf-call-controls"><button type="button" class="jf-call-mute" id="jfcall-mute" data-nt aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg><span class="jf-call-mic-label"></span></button><button type="button" class="jf-call-deaf on" id="jfcall-deaf" data-nt aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/><path class="jf-call-sl" d="M4 4l16 16"/></svg><span class="jf-call-hp-label"></span></button><button type="button" class="jf-call-end" id="jfcall-end" data-nt aria-label="'+chT("إنهاء المكالمة","End call")+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>'+chT("إنهاء المكالمة","End call")+'</span></button></div></div>';
+ $(".jf-call-tile-p",e).style.setProperty("--tc",pc[Math.abs(hh)%pc.length]);
  $(".jf-call-name",e).textContent=s.friendName;
  $(".jf-call-mute",e).onclick=function(){
   var b=document.getElementById("vcb");if(!chCallMicReady(s,b)){toast(chT("المايك غير متاح","Microphone unavailable"),"bad");return}
@@ -14296,6 +14328,10 @@ function chCallUI(s){
   try{b.click()}finally{if(s.timers.mic)clearTimeout(s.timers.mic);s.timers.mic=setTimeout(function(){s.timers.mic=0;s.micBusy=0;chCallDraw(s)},500)}
  };
  $(".jf-call-end",e).onclick=function(){chCallEnd("ended")};
+ $(".jf-call-deaf",e).onclick=function(){
+  if(!chCallHpReady(s)){toast(chT("السماعة غير متاحة","Headphones unavailable"),"bad");return}
+  try{window.JHP.toggle()}catch(x){}chCallDraw(s)
+ };
  document.body.appendChild(e);document.body.classList.add("jf-private-call");s.el=e;chCallDraw(s);
  var mic=document.getElementById("vcb");if(mic&&typeof MutationObserver==="function"){
   chCallMicStop(s);s.micObserver=new MutationObserver(function(){chCallDraw(s)});s.micObserver.observe(mic,{attributes:true,attributeFilter:["class","style","disabled"]})
@@ -14555,7 +14591,7 @@ function chProfOpen(){var c=CH;if(!c||c.grp||c.pf)return;chUnsheet();try{c.i.blu
 function chProfClose(now){var c=CH,P=c&&c.pf;if(!P)return;c.pf=null;clearTimeout(P.tm);if(P.io)P.io.disconnect();P.sc.onscroll=null;if(chAuNow){try{chAuNow.pause()}catch(x){}}
  if(now)P.el.remove();else{P.el.classList.remove("on");setTimeout(function(){P.el.remove()},230)}}
 function chOpen(u,n,g){if(!FQ.u||!g&&frRel(u)!=="ok")return;chClose();frClose();
- var e=document.createElement("div");e.id="jfch";e.className="jf-ch-v grp";e.dir="ltr";e.setAttribute("role","dialog");e.setAttribute("aria-modal","true");
+ var e=document.createElement("div");e.id="jfch";e.className="jf-ch-v grp"+(g?"":" dm");e.dir="ltr";e.setAttribute("role","dialog");e.setAttribute("aria-modal","true");
  e.innerHTML='<div class="jf-chtop"><header><div class="jf-chg jf-chg1"><button type="button" class="jf-chx" aria-label="'+chT("إغلاق","Close")+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div><div class="jf-chg jf-chi">'+(g?gpAv(g,n):chAv(u,n))+'<div class="jf-cht"><b dir="auto" data-nt>'+esc(n)+'</b><small class="jf-chst" dir="auto">'+(g?g.m.length+" "+chT("أعضاء","members"):"")+'</small></div></div><div class="jf-chg jf-chg2">'+(g?"":'<button type="button" class="jf-chcall" aria-label="'+chT("اتصال صوتي","Voice call")+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></button>')+'<button type="button" class="jf-chmore" aria-label="'+chT("المزيد","More")+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button></div></header><div class="jf-chpb" hidden><i></i><div><b>'+chT("الرسالة المثبتة","Pinned message")+'</b><span dir="auto"></span></div><button type="button" class="jf-chpx" aria-label="'+chT("إلغاء التثبيت","Unpin")+'">✕</button></div></div><div class="jf-chl"></div><div class="jf-chr" hidden data-nt><div><b></b><span dir="auto"></span></div><button type="button" aria-label="'+chT("إلغاء","Cancel")+'">✕</button></div><form autocomplete="off"><button type="button" class="jf-chgif" aria-label="GIF"><svg viewBox="0 0 34 26" fill="none" stroke="currentColor" aria-hidden="true"><rect x="1" y="1" width="32" height="24" rx="6" stroke-width="2"/><path stroke-width="2.2" d="M14.3 11.4A4.1 4.1 0 0 0 10.7 9C8.4 9 7 10.7 7 13s1.4 4 3.7 4c2 0 3.4-1.2 3.6-3.2H11M18 9v8M22 17V9h5.3M22 12.9h4.4"/></svg></button><div class="jf-chrc"><i></i><b>0:00</b><u>'+chT("‹ اسحب للإلغاء","‹ Slide to cancel")+'</u><button type="button" class="jf-chrx" aria-label="'+chT("إلغاء","Cancel")+'">'+CH_TRASH+'</button></div><div class="jf-chlk">'+CH_LOCK+'</div><input type="text" name="jf-msg-x" maxlength="1000" dir="auto" enterkeyhint="send" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" data-lpignore="true" data-form-type="other" data-1p-ignore placeholder="'+chT("اكتب رسالة…","Write a message…")+'"><input type="file" accept="image/*,video/*" hidden><button type="button" class="jf-chp" aria-label="'+chT("إرسال صورة أو فيديو","Send a photo or video")+'">'+(g?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>':CH_PIC)+'</button><button type="submit" aria-label="'+chT("إرسال","Send")+'"><span class="jf-ics">'+CH_SVG+'</span><span class="jf-icm">'+CH_MIC+'</span></button></form>';
  document.body.appendChild(e);
  CH={el:e,u:g?"g:"+g.id:u,n:n,grp:g||null,col:g?"grp":"dm",id:g?g.id:[FQ.u,u].sort().join("_"),l:$(".jf-chl",e),i:$("input",e),g:0,off:null,stick:1,up:[],last:[],lim:100};
