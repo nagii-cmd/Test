@@ -14029,9 +14029,9 @@ function chStop(){if(CH){CH.g++;if(CH.off){CH.off();CH.off=null}}}
 function chListen(){if(!CH||CH.off||document.hidden)return;var c=CH,g=++c.g;
  if(FQ.demo){chDraw((chDemo[c.u]||[]).slice());return}
  vEnv().then(function(E){if(c!==CH||g!==c.g)return;var F=E.F;c.E=E;soSync(E);
-  c.off=F.onSnapshot(F.query(F.collection(E.db,c.col,c.id,"m"),F.orderBy("t"),F.limitToLast(c.lim||100)),function(s){if(c!==CH)return;var a=[];s.forEach(function(d){a.push(Object.assign({},d.data(),{id:d.id}))});if(!c.grp)a.forEach(function(m){chCallMessage(c.u,m,m.id)});chDraw(a);
+  c.off=F.onSnapshot(F.query(F.collection(E.db,c.col,c.id,"m"),F.orderBy("t"),F.limitToLast(c.lim||100)),function(s){if(c!==CH)return;c.rt=0;var a=[];s.forEach(function(d){a.push(Object.assign({},d.data(),{id:d.id}))});if(!c.grp)a.forEach(function(m){chCallMessage(c.u,m,m.id)});chDraw(a);
    if(c.lh!=null){c.l.scrollTop=c.lt+(c.l.scrollHeight-c.lh);if(!s.metadata.fromCache)c.lh=null}},
-  function(e){console.warn("[ZAR dm]",e);c.off=null;chErr(e,c);if(String(e&&e.code||"").replace("firestore/","")==="permission-denied")setTimeout(function(){if(CH===c)chClose()},1000)})}).catch(function(e){chErr(e,c)})}
+  function(e){console.warn("[ZAR dm]",e);c.off=null;chErr(e,c);if(String(e&&e.code||"").replace("firestore/","")==="permission-denied")setTimeout(function(){if(CH===c)chClose()},1000);else if((c.rt=(c.rt||0)+1)<=3)setTimeout(function(){if(CH===c&&!c.off)chListen()},3000*c.rt)})}).catch(function(e){chErr(e,c);if((c.rt=(c.rt||0)+1)<=3)setTimeout(function(){if(CH===c&&!c.off)chListen()},3000*c.rt)})}
 /* سجل أقدم: نزيد الحد 100 ونعيد الاستماع، ونعوّض فرق ارتفاع القائمة حتى ما يقفز التمرير */
 function chOlder(c){if(c!==CH||!c.off||FQ.demo)return;c.lh=c.l.scrollHeight;c.lt=c.l.scrollTop;c.stick=0;c.lim=(c.lim||100)+100;c.off();c.off=null;chListen()}
 function chErr(e,c){var k=String(e&&e.code||"").replace("firestore/","");
@@ -14039,12 +14039,16 @@ function chErr(e,c){var k=String(e&&e.code||"").replace("firestore/","");
   if(c&&!c.grp&&frRel(c.u)!=="ok")msg=chT("الصداقة غير متوفرة أو تم الحظر","Friendship unavailable or blocked");
   else if(c&&c.grp&&(!g||g.m.indexOf(FQ.u)<0))msg=chT("لست عضواً بهذا الكروب","You are not a member of this group");
   toast(msg);return}
- toast(chT("تعذّر الاتصال، حاول مرة ثانية","Connection failed, try again"))}
+ if(k==="resource-exhausted"){toast(chT("انتهت حصة Firebase المجانية لليوم، جرّب لاحقاً","Firebase free quota is used up for today"));return}
+ if(k==="signin"||k==="unauthenticated"){toast(chT("سجّل دخولك بكوكل من الإعدادات أولاً","Sign in with Google from Settings first"));return}
+ if(k==="unavailable"||k==="deadline-exceeded"){toast(chT("ما كدرت أوصل لسيرفر الرسائل، تأكد من النت وحاول مرة ثانية","Couldn't reach the message server, check your internet and try again"));return}
+ toast(chT("تعذّر الاتصال، حاول مرة ثانية","Connection failed, try again")+(k?" ("+k+")":""))}
 function chSend(){var c=CH;if(!c)return;var t=c.i.value.trim().slice(0,1000);if(!t)return;
  if(c.ed){var o=chFind(c.ed);chMode();if(o)chEdit(c,o,t);return}
  var m={f:FQ.u,x:t,t:ntm()};if(c.grp)m.fn=String(me()).slice(0,12);if(c.rep){m.r=c.rep;chMode()}c.stick=1;
  if(FQ.demo){m.id=rid();chDemoSet(c,(chDemo[c.u]||[]).concat(m))}
- else{if(!c.E){chErr();return}var F=c.E.F;soWait(c.E).then(function(){m.t=ntm();return F.addDoc(F.collection(c.E.db,c.col,c.id,"m"),m)}).catch(function(e){console.warn("[ZAR dm]",e);if(c===CH&&!c.i.value)c.i.value=t;chErr(e,c)});if(!c.off)chListen()}
+ else{var dmAdd=function(E,retry){return soWait(E).then(function(){m.t=ntm();return E.F.addDoc(E.F.collection(E.db,c.col,c.id,"m"),m)}).catch(function(e){var k=String(e&&e.code||"").replace("firestore/","");if(!retry&&k==="permission-denied"){SOT=0;SOB=0;return Promise.resolve(soSync(E)).then(function(){return dmAdd(E,1)})}throw e})};
+ (c.E?Promise.resolve(c.E):vEnv().then(function(E){c.E=E;return E})).then(function(E){return dmAdd(E,0)}).catch(function(e){console.warn("[ZAR dm]",e);if(c===CH&&!c.i.value)c.i.value=t;chErr(e,c)});if(!c.off)chListen()}
  c.i.value=""}
 function chVis(){if(document.hidden)chStop();else chListen()}
 function chClose(){if(!CH)return;try{chProfClose(1)}catch(e){}try{chSearchClose()}catch(e){}try{chRecStop(0)}catch(e){}if(chAuNow){try{chAuNow.pause()}catch(e){}}clearInterval(CH.stT);document.body.classList.remove("jch-open");gcClose();gmClose();if(GP&&GP.add)gpClose();chStop();var v=window.visualViewport;if(v){v.removeEventListener("resize",chFit);v.removeEventListener("scroll",chFit)}document.removeEventListener("visibilitychange",chVis);try{CH.i.blur()}catch(e){}var mv=document.getElementById("jfmv");if(mv)mv.remove();CH.el.remove();CH=null;try{frDraw()}catch(e){}}
@@ -15144,7 +15148,7 @@ function applyLocal(c,first){
 function load(){
  if(fbP)return fbP;
  fbP=mirRestore().then(function(){return Promise.all([import(BASE+"firebase-app.js"),import(BASE+"firebase-auth.js"),import(BASE+"firebase-firestore.js")])}).then(function(m){
-  var app=m[0].initializeApp(CFG);fb={A:m[1],F:m[2],auth:m[1].getAuth(app),db:m[2].getFirestore(app)};
+  var app=m[0].initializeApp(CFG);fb={A:m[1],F:m[2],auth:m[1].getAuth(app),db:(function(){try{return m[2].initializeFirestore(app,{experimentalAutoDetectLongPolling:true})}catch(e){return m[2].getFirestore(app)}})()};
   fb.A.onAuthStateChanged(fb.auth,onAuth);try{fb.A.getRedirectResult(fb.auth).catch(function(e){toast(errMsg(e))})}catch(e){}return fb
  }).catch(function(e){fbP=null;throw e});
  return fbP
