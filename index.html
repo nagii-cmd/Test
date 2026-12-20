@@ -13248,7 +13248,14 @@ html body #jfch-imged .jf-ie-tab.on{color:#ffffff!important}
 html body #jfch-imged .jf-ie-tab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
 html body #jfincoming .jf-incoming-status:empty{display:none!important}
 html body #jfincoming .jf-incoming-accept svg,html body #jfincoming .jf-incoming-decline svg{fill:none!important;stroke:#ffffff!important;stroke-width:2.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;transform:none!important;width:22px!important;height:22px!important}
-html body #jfcall .jf-call-controls button{min-height:62px!important;width:62px!important;gap:0!important}
+html body #jfcall .jf-call-controls{position:relative!important;z-index:20!important;pointer-events:auto!important}
+html body #jfcall .jf-call-controls button{position:relative!important;z-index:21!important;min-height:62px!important;width:62px!important;gap:0!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}
+html body #jfcall .jf-call-controls button svg{pointer-events:none!important}
+html body #jfcall .jf-call-back{z-index:30!important;pointer-events:auto!important;touch-action:manipulation!important}
+html body #jfcall .jf-call-back svg{pointer-events:none!important}
+html body #jfcall .jf-call-head{position:relative!important;z-index:10!important;pointer-events:none!important}
+html body #jfcall .jf-call-status{opacity:1!important;visibility:visible!important}
+html body #jfcall .jf-call-tiles{position:relative!important;z-index:1!important}
 html body #jfcall .jf-call-controls .jf-call-mute .jf-call-sl,html body #jfcall .jf-call-controls .jf-call-deaf .jf-call-sl{opacity:0;stroke:#ff3b4f!important;stroke-width:2.6!important;transition:opacity .15s}
 html body #jfcall .jf-call-controls .jf-call-mute:not(.on),html body #jfcall .jf-call-controls .jf-call-deaf.off{color:#ffffff!important}
 html body #jfcall .jf-call-controls .jf-call-mute.on svg,html body #jfcall .jf-call-controls .jf-call-deaf.on svg{background:rgba(255,255,255,.16)!important;color:#ffffff!important}
@@ -13846,7 +13853,7 @@ var GP=null,GP_MIN=2,GP_MAX=20; /* MIN = أقل عدد أصدقاء مختاري
 function gpFriends(){var m={},l=[];Object.keys(FQ.in).forEach(function(u){var x=FQ.in[u];if(x.st===1)m[u]=x.fn});Object.keys(FQ.out).forEach(function(u){var x=FQ.out[u];if(x.st===1&&!m[u])m[u]=x.tn});
  for(var u in m)if(!FQ.bl[u])l.push({u:u,n:String(m[u]||"لاعب")});return l.sort(function(a,b){return a.n.localeCompare(b.n)})}
 function gpClose(){if(!GP)return;try{document.activeElement.blur()}catch(e){}GP.el.remove();GP=null}
-function gpHave(){var g=GP&&GP.add&&FQ.grp[GP.add];return g?g.m.concat(g.pend||[]):[FQ.u]}
+function gpHave(){var g=GP&&GP.add&&FQ.grp[GP.add];return g?g.m.slice():[FQ.u]}
 function gpSync(){var n=Object.keys(GP.sel).length,h=gpHave().length;$(".jf-gpc",GP.el).textContent=(n+h)+" / "+GP_MAX+" "+chT("أعضاء","members");$(".jf-gpok",GP.el).disabled=GP.busy||n<(GP.add?1:GP_MIN);}
 function gpDraw(){if(!GP)return;var cur=gpHave(),all=gpFriends().filter(function(f){return cur.indexOf(f.u)<0}),have={};all.forEach(function(f){have[f.u]=1});for(var k in GP.sel)if(!have[k])delete GP.sel[k];
  var q=$(".jf-gps",GP.el).value.trim().toLowerCase(),l=all.filter(function(f){return f.n.toLowerCase().indexOf(q)>=0});
@@ -13880,7 +13887,7 @@ function gpMyName(g){if(FQ.demo||!g||GPN[g.id])return;var nm=String(me()).slice(
 function gpList(){var l=Object.keys(FQ.grp).map(function(k){return FQ.grp[k]}).sort(function(a,b){return b.t-a.t}),iv=gpInv();if(!l.length)return iv;
  return iv+'<div class="jf-sec">'+chT("الكروبات","Groups")+'</div>'+l.map(function(g){var s=g.ic?gpIc(g):chSrc(g.o),n=gpName(g);chAvEnsure(g.o);return'<div class="jf-fq jf-g jf-grow'+(UN["g:"+g.id]>0?" un":"")+'" style="cursor:pointer" data-fr="grp" data-u="'+esc(g.id)+'"><div class="jf-fqp"><i'+(g.ic?'':' data-au="'+esc(g.o)+'"')+'>'+(s?'<img src="'+esc(s)+'" alt="" loading="lazy" decoding="async">':esc(n.charAt(0)))+'</i>'+lmBody("g:"+g.id,n,g,"")+'</div></div>'}).join("")}
 function gpCreate(){var p=GP;if(!p||p.busy)return;var sel=gpFriends().filter(function(f){return p.sel[f.u]});if(sel.length<GP_MIN)return;
- var g={o:FQ.u,m:[FQ.u],pend:[],n:{},t:ntm()};g.n[FQ.u]=String(me()).slice(0,12);sel.forEach(function(f){if(FQ.demo){g.m.push(f.u);g.n[f.u]=f.n.slice(0,12)}else g.pend.push(f.u)});
+ var g={o:FQ.u,m:[FQ.u],pend:[],n:{},t:ntm()};g.n[FQ.u]=String(me()).slice(0,12);sel.forEach(function(f){g.m.push(f.u);g.n[f.u]=String(f.n||"لاعب").slice(0,12)});
  function done(id){g.id=id;FQ.grp[id]=g;if(GP===p)gpClose();frDraw()}
  if(FQ.demo){var gid="g"+rid();done(gid);sel.forEach(function(f,i){setTimeout(function(){frBotSay("g:"+gid,f.u,BOT_THX)},500*(i+1))});return}
  p.busy=1;gpSync();
@@ -13951,13 +13958,14 @@ function gmOpen(){var c=CH&&CH.grp;if(!c)return;gmClose();try{CH.i.blur()}catch(
  e.onkeydown=function(x){if((x.key===" "||x.key==="Enter")&&x.target.getAttribute("role")==="button"&&x.target!==a){x.preventDefault();x.target.click()}};
  gmDraw()}
 function gpAdd(){var p=GP;if(!p||p.busy)return;var g=FQ.grp[p.add];if(!g){gpClose();return}
- var gp=g.pend||[],sel=gpFriends().filter(function(f){return p.sel[f.u]&&g.m.indexOf(f.u)<0&&gp.indexOf(f.u)<0});if(!sel.length)return;
- var m=g.m.slice(),n=Object.assign({},g.n),pd=gp.slice();sel.forEach(function(f){if(FQ.demo){m.push(f.u);n[f.u]=f.n.slice(0,12)}else pd.push(f.u)});
- if(g.m.length+gp.length+sel.length>GP_MAX){toast(chT("وصلت الحد الأقصى","Member limit reached"));return}
+ var gp=g.pend||[],sel=gpFriends().filter(function(f){return p.sel[f.u]&&g.m.indexOf(f.u)<0});if(!sel.length)return;
+ var selU=sel.map(function(f){return f.u});
+ var m=g.m.slice(),n=Object.assign({},g.n),pd=gp.filter(function(x){return selU.indexOf(x)<0});sel.forEach(function(f){m.push(f.u);n[f.u]=String(f.n||"لاعب").slice(0,12)});
+ if(m.length+pd.length>GP_MAX){toast(chT("وصلت الحد الأقصى","Member limit reached"));return}
  function done(){FQ.grp[g.id]=Object.assign({},FQ.grp[g.id]||g,{m:m,n:n,pend:pd});if(GP===p)gpClose();frDraw();toast(chT("تمت الإضافة","Added"))}
  if(FQ.demo){done();sel.forEach(function(f,i){setTimeout(function(){frBotSay("g:"+g.id,f.u,BOT_THX)},500*(i+1))});return}
  p.busy=1;gpSync();
- vEnv().then(function(E){var F=E.F,d={pend:F.arrayUnion.apply(F,sel.map(function(f){return f.u}))};return vTmo(F.updateDoc(F.doc(E.db,"grp",g.id),d),15000).then(done)})
+ vEnv().then(function(E){var F=E.F,d={m:F.arrayUnion.apply(F,selU)};var rmP=selU.filter(function(u){return gp.indexOf(u)>=0});if(rmP.length)d.pend=F.arrayRemove.apply(F,rmP);sel.forEach(function(f){d["n."+f.u]=String(f.n||"لاعب").slice(0,12)});return vTmo(F.updateDoc(F.doc(E.db,"grp",g.id),d),15000).then(done)})
  .catch(function(e){console.warn("[ZAR grp add]",e);p.busy=0;if(GP===p)gpSync();chErr(e)})}
 function gpTime(t){var d=new Date(t),h=d.getHours();function z(v){return(v<10?"0":"")+v}var tm=(h%12||12)+":"+z(d.getMinutes())+" "+(h<12?"AM":"PM");/* التاريخ يظهر فقط بعد مرور 24 ساعة من الإرسال */if(ntm()-d.getTime()<864e5)return tm;return z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+" "+tm}
 /* ---- المراسلة بين الأصدقاء: dm/{uidA_uidB}/m ‏(f المرسل، x النص، t الوقت). المستمع يعمل فقط والشاشة مفتوحة ---- */
@@ -15120,7 +15128,7 @@ function chCallDraw(s){
  tm.textContent=s.startedAt?chCallTime(s):"";tm.hidden=!s.startedAt;
  rm.textContent="";rm.hidden=true;
  mb.disabled=!chCallMicReady(s,mic);mb.setAttribute("aria-busy",s.micBusy?"true":"false");mb.setAttribute("aria-pressed",on?"true":"false");mb.setAttribute("aria-label",on?chT("كتم المايك","Mute microphone"):chT("تشغيل المايك","Turn on microphone"));
- mb.classList.toggle("on",on);chCallRenderTiles(s,e);chCallSide(s,e);if(s.minimized)chCallBubbleUpdate(s)
+ mb.classList.toggle("on",on);try{chCallRenderTiles(s,e)}catch(er){console.warn("[ZAR call tiles]",er)}try{chCallSide(s,e)}catch(er){console.warn("[ZAR call side]",er)}if(s.minimized)try{chCallBubbleUpdate(s)}catch(er){}
 }
 /* Headphones (existing JHP deafen), peer tile grey until connected, green ring on whoever is talking. No timers: driven by chCallDraw and the existing voice frame loop. */
 function chCallHpReady(s){return !!(CH_CALL===s&&!s.ending&&s.room&&chCallRoom()===s.room&&window.JHP&&typeof window.JHP.toggle==="function"&&!window.JHP.forced())}
@@ -15278,8 +15286,11 @@ function chCallMinimize(s,openChat){
  s.el.classList.add("jf-call-min");
  document.body.classList.remove("jf-private-call");
  chCallBubbleCreate(s);
- if(openChat&&s.friendId&&!(CH&&!CH.grp&&CH.u===s.friendId)){
-  try{chOpen(s.friendId,s.friendName)}catch(e){}
+ if(openChat&&s.friendId){
+  try{
+   if(s.grp){var _g=(s.chat&&s.chat.grp)||(FQ&&FQ.grp&&FQ.grp[s.groupId])||true;if(!(CH&&CH.grp&&CH.u===s.friendId))chOpen(s.friendId,s.friendName,_g)}
+   else if(!(CH&&!CH.grp&&CH.u===s.friendId))chOpen(s.friendId,s.friendName)
+  }catch(e){}
  }
 }
 function chCallRestore(s){
@@ -15343,15 +15354,15 @@ function chCallUI(s){
   s.micBusy=1;chCallDraw(s);
   try{b.click()}finally{if(s.timers.mic)clearTimeout(s.timers.mic);s.timers.mic=setTimeout(function(){s.timers.mic=0;s.micBusy=0;chCallDraw(s)},500)}
  };
- $(".jf-call-back",e).onclick=function(){chCallMinimize(s,true)};
- $(".jf-call-end",e).onclick=function(){chCallEnd("ended")};
+ $(".jf-call-back",e).onclick=function(ev){if(ev)ev.stopPropagation();chCallMinimize(s,true)};
+ $(".jf-call-end",e).onclick=function(ev){if(ev)ev.stopPropagation();chCallEnd("ended")};
  $(".jf-call-deaf",e).onclick=function(){
   if(!chCallHpReady(s)){toast(chT("السماعة غير متاحة","Headphones unavailable"),"bad");return}
   try{window.JHP.toggle()}catch(x){}chCallDraw(s)
  };
  document.body.appendChild(e);document.body.classList.add("jf-private-call");s.el=e;chCallDraw(s);
  var mic=document.getElementById("vcb");if(mic&&typeof MutationObserver==="function"){
-  chCallMicStop(s);s.micObserver=new MutationObserver(function(){chCallDraw(s)});s.micObserver.observe(mic,{attributes:true,attributeFilter:["class","style","disabled"]})
+  chCallMicStop(s);s.micObserver=new MutationObserver(function(){if(s._micRaf)return;s._micRaf=requestAnimationFrame(function(){s._micRaf=0;if(CH_CALL===s&&!s.ending)chCallDraw(s)})});s.micObserver.observe(mic,{attributes:true,attributeFilter:["class","style","disabled"]})
  }
 }
 /* True only when the existing room PeerJS instance holds a media link whose transport is really up. */
@@ -15414,7 +15425,7 @@ function chCallEndUI(s){
  if(delay)setTimeout(finish,delay);else finish()
 }
 function chCallEnd(reason){
- var s=CH_CALL;if(!s||s.ending)return;var creating=s.status==="creating"||(s.role==="callee"&&!!s.entered&&!s.room);s.ending=1;
+ var s=CH_CALL;if(!s){var _x=document.getElementById("jfcall");if(_x)_x.remove();document.body.classList.remove("jf-private-call");return}if(s.ending){try{var _e=document.getElementById("jfcall");if(_e)_e.remove();document.body.classList.remove("jf-private-call");chCallBubbleRemove();CH_CALL=null}catch(er){}return}var creating=s.status==="creating"||(s.role==="callee"&&!!s.entered&&!s.room);s.ending=1;
  if(s.role==="caller"){
   var seconds=s.startedAt?Math.max(0,Math.floor((Date.now()-s.startedAt)/1000)):0;
   s.finalX="zar-call-end:"+s.code+":"+(s.startedAt?"ended:"+("0"+Math.floor(seconds/60)).slice(-Math.max(2,String(Math.floor(seconds/60)).length))+":"+("0"+seconds%60).slice(-2):reason==="declined"?"declined":"missed")
