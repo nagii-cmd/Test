@@ -3876,7 +3876,7 @@ try{const rr=await(await claude.use()).join("fg-"+code);if(tk!==ENT){try{rr.leav
 if(tk!==ENT)return;await room.presence(isHost?Object.assign({name,host:1,max,state:"lobby",qi:0,seed,s:0,a:-1,b:0,x:0,gt:cfg.gt,qt:cfg.qt,bt:cfg.bt,md:cfg.md,cl:cfg.cl==="en"?"en":"ar",ct:cfg.cats.join(","),df:cfg.df,fd:cfg.md==="f"?cfg.fd:1,fl:cfg.md==="g"?fmFl():"en",ex:exs,v:VER,tt:jTtMy(),sk:skStr(),ph:skPh(),jcs:window.jCasePack?window.jCasePack():"",rt:window.RTpick?RTpick():"classic"},cfg.md==="h"?{gt:36000,hwt:cfg.hwt,htg:cfg.htg,hsec:cfg.hsec,hat:cfg.hat}:cfg.md==="o"?{gt:36000,soT:cfg.otp,soN:0}:cfg.md==="m"?{gt:36000,mn:0,mO:{dt:cfg.mdt,vt:cfg.mvt,mc:cfg.mmc,dc:cfg.mdc,ic:cfg.mic,bc:cfg.mbc,rv:cfg.mrv,fn:cfg.mfn,nt:cfg.mnt,df:cfg.mdf}}:cfg.md==="c"?{gt:36000,cpC:cfg.cpc,cpQ:cfg.cpb,cpD:cfg.cpd,cpT:cfg.cpr,cpN:0}:cfg.md==="d"?{gt:36000}:cfg.md==="z"?{gt:36000}:cfg.md==="j"?{gt:36000,jT:cfg.jt,jN:0}:cfg.md==="n"?{gt:36000,bM:cfg.bm,bW:cfg.bw,bR:cfg.br,bL:cfg.bl,bAu:cfg.ba===0?0:1,bN:0}:cfg.md==="x"?{gt:36000,xN:0,xO:"",xC:/^[wbr]$/.test(cfg.xc||"")?cfg.xc:"r",xT:[1,3,10,15].includes(+cfg.xt)?+cfg.xt:10}:cfg.md==="v"?{gt:36000,uno:UNO.cfg.pub()}:cfg.md==="y"?{gt:36000,dom:DOMINO.cfg.pub()}:{}):{name,s:0,a:-1,qi:-1,b:0,x:0,v:VER,sn:enc(sqGet()),us:uPres(),tt:jTtMy(),sk:skStr(),ph:skPh(),jcs:window.jCasePack?window.jCasePack():""});
 if(tk!==ENT)return;room.onPeers(sync);
 if(!isHost){clearTimeout(window._jT);window._jT=setTimeout(()=>{if(tk===ENT&&room&&!hadHost)joinGone(room.pu&&room.pu()?0:1)},60000)}
-}catch(e){if(tk!==ENT)return;console.error(e);{const m=(!isHost&&navigator.onLine===false)?"ما في إنترنت. الدخول لغرفة أصدقاء يحتاج نت، بس تكدر تسوي غرفتك وتلعب مع البوتات بدون نت":"ما كدرت أتصل بسيرفر الغرف، تأكد من الإنترنت وجرّب مرة ثانية";if(isHost)err(m);else joinFail(m)}}}
+}catch(e){if(tk!==ENT)return;console.error(e);window.__enterErr=e;{const m=(!isHost&&navigator.onLine===false)?"ما في إنترنت. الدخول لغرفة أصدقاء يحتاج نت، بس تكدر تسوي غرفتك وتلعب مع البوتات بدون نت":"ما كدرت أتصل بسيرفر الغرف، تأكد من الإنترنت وجرّب مرة ثانية";if(isHost)err(m);else joinFail(m)}}}
 const HI=c=>`<svg width="14" height="13" viewBox="0 0 24 22" style="vertical-align:middle;margin:0 1px"><path d="M12 21C5 15 1 11.5 1 7a5.5 5.5 0 0 1 11-1.5A5.5 5.5 0 0 1 23 7c0 4.5-4 8-11 14z" fill="${c}"/></svg>`,BT=(n,tt)=>HI("#ff4d6d").repeat(Math.max(0,n))+HI("#777").repeat(Math.max(0,(tt||n)-n));
 function sync(){if(!room)return;
 const ps=room.peers().filter(p=>p.presence.name),h=ps.find(p=>p.presence.host);
@@ -15545,6 +15545,7 @@ async function chCallAccept(cc){
   chCallEnd("failed");toast(chT("تعذّر الانضمام للمكالمة","Couldn't join the call"),"bad");return false
  }
 }
+function chCallDbg(e){try{var a=[];if(e)a.push(e.message||e.code||String(e));var w=window.__enterErr;if(w)a.push("room: "+(w.message||w.code||String(w)));window.__enterErr=null;return a.length?" ["+a.join(" | ").slice(0,160)+"]":""}catch(x){return""}}
 async function chCallStart(){
  if(CH_CALL){if(CH_CALL.minimized&&CH&&!CH.grp&&CH_CALL.friendId===CH.u){chCallRestore(CH_CALL);return}toast(chT("أنت داخل مكالمة بالفعل","You're already in a call"));return}
  var c=CH;if(!c){return}
@@ -15564,7 +15565,7 @@ async function chCallStart(){
    var rr=chCallRoom(),gcc="";try{gcc=String(code||"")}catch(e){}
    if(!rr||!/^\d{4}$/.test(gcc))throw new Error("Group room creation failed");
    gs.room=rr;gs.code=gcc;gs.status="active";clearTimeout(gs.timers.timeout);gs.timers.timeout=0;gs.startedAt=Date.now();chCallDraw(gs);chCallWatch(gs);
-  }catch(e){if(CH_CALL!==gs)return;console.warn("[ZAR group call]",e);chCallEnd("error");toast(chT("تعذّر بدء مكالمة الكروب، حاول مرة ثانية","Couldn't start group call, try again"),"bad")}
+  }catch(e){if(CH_CALL!==gs)return;console.warn("[ZAR group call]",e);chCallEnd("error");toast(chT("تعذّر بدء مكالمة الكروب، حاول مرة ثانية","Couldn't start group call, try again")+chCallDbg(e),"bad")}
   return
  }
  if(!FQ.u||frRel(c.u)!=="ok"){toast(chT("الاتصال متاح بين الأصدقاء فقط","Calls are available between friends only"));return}
@@ -15588,7 +15589,7 @@ async function chCallStart(){
   s.messageId=String(ref&&ref.id||"");if(!s.messageId)throw new Error("Missing call message ID");
   if(CH_CALL!==s||s.ending){chCallFinishMessage(s);return}
   chCallMessagesWatch(s)
- }catch(e){if(CH_CALL!==s)return;console.warn("[ZAR call]",e);chCallEnd("error");toast(chT("تعذّر بدء المكالمة، حاول مرة ثانية","Couldn't start the call, try again"),"bad")}
+ }catch(e){if(CH_CALL!==s)return;console.warn("[ZAR call]",e);chCallEnd("error");toast(chT("تعذّر بدء المكالمة، حاول مرة ثانية","Couldn't start the call, try again")+chCallDbg(e),"bad")}
 }
 /* ===== Task 5: friend profile page (DM only). cache = CH.pfC (memory only, dies with the chat) ===== */
 var PF_TABS=["media","files","links","voice"],PFC=["#2fa36b","#3b8de0","#e0625a","#e69a2e","#8a63e0","#2fa3a8"],
