@@ -3,8 +3,8 @@
 ╔════════════════════════════════════════════════════════════╗
 ║  ZAR — بروتوكول الإصدار / VERSION PROTOCOL  (اقرأه أولاً)  ║
 ╚════════════════════════════════════════════════════════════╝
-ZAR_VERSION=1.6.29
-JALSA_VERSION=1.6.29  (سطر توافق: حتى تلتقط النسخ القديمة المثبتة التحديث)
+ZAR_VERSION=1.6.30
+JALSA_VERSION=1.6.30  (سطر توافق: حتى تلتقط النسخ القديمة المثبتة التحديث)
 
 نظام الإصدار: MAJOR.MINOR.PATCH (ثلاثة أرقام صحيحة، بدون أصفار بادئة).
   PATCH (1.2.0 → 1.2.1): إصلاح أخطاء أو تعديل صغير.
@@ -3434,7 +3434,7 @@ else{const g=s.g,to=new V3(g.position.x+Math.sin(g.rotation.y)*.4,2.2,g.position
 {const d=((arA-ar.rotation.y+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;if(ar.visible&&Math.abs(d)>.003)_mv=1;ar.rotation.y+=d*K(.12);ar.position.y=1.66;}
 if(room&&G&&now-lastYw>130){const yy=+Math.max(-1,Math.min(1,yawO*.8)).toFixed(2),pp=+(-pitO*.8).toFixed(2);if(Math.abs(yy-sy)>.04||Math.abs(pp-sp)>.04){sy=yy;sp=pp;lastYw=now;room.presence({yw:yy,pt:pp})}}{const mq=G&&G.hp&&G.hp.md;TBL.visible=!(mq==="d"||mq==="j"||mq==="z"||mq==="v"||mq==="n"||mq==="x")}tdraw(now);if(window.__rt)__rt(t,dt);lamp.intensity=(window.__rtL||1);if(!(window.CRT&&CRT.on)&&!window.__jcwOn&&__shDirty(window.CIN&&CIN.on&&CIN.sc?CIN.sc:S,cam))R.shadowMap.needsUpdate=true;loop._mv=_mv;loop._mh=_mh;shakeUpd(now);if(!window.__jcwOn)R.render(window.CIN&&CIN.on&&CIN.sc?CIN.sc:S,cam);if(window.ZYT)ZYT.pos();if(J3.hid)J3.show()})();
 // ---- multiplayer
-const VER="1.6.29",VK={};let name=(()=>{try{return(localStorage.getItem("fg_name")||"").slice(0,12)}catch(e){return""}})(),hadHost=false,lastKey="",scored=-1,cur=null,isHost=false,code="",seed=0,adv=false,tG=0,tQ=0,tS=0,seen={},drank={},deadVis={},lastR="",fRdy=false,tR=0,gseed=null,lobT=0,kicked=false,pend=null,FE=0,WL=null,tE=0,lastRl=null,exs="",qx=null;
+const VER="1.6.30",VK={};let name=(()=>{try{return(localStorage.getItem("fg_name")||"").slice(0,12)}catch(e){return""}})(),hadHost=false,lastKey="",scored=-1,cur=null,isHost=false,code="",seed=0,adv=false,tG=0,tQ=0,tS=0,seen={},drank={},deadVis={},lastR="",fRdy=false,tR=0,gseed=null,lobT=0,kicked=false,pend=null,FE=0,WL=null,tE=0,lastRl=null,exs="",qx=null;
 let gT0=0,aloneT=0,endS=0,lastPN=0,wDone=-1,wPen=-1,wAcc=0,wTk=0,wBusy=0;
 const GEL=()=>gT0?performance.now()-gT0:0,gdone=hp=>GEL()>=hp.gt*1000-2000;
 function endLow(pl,hp,alive,now){if(!(hp.n0>=2&&alive.length<=1)){aloneT=0;return false}if(pl.length>=2)return true;if(!aloneT)aloneT=now;return now-aloneT>12000}
@@ -15819,7 +15819,7 @@ function fAuthor(o){var self=o&&o.uid===uid(),gu=o&&GURE.test(String(o.gu||""))?
 function fAvH(o){var a=fAuthor(o),nm=o&&o.au||"؟",attr=(a.gu||a.pid)?' data-a="prof" data-gu="'+esc(a.gu)+'" data-pid="'+esc(a.pid)+'" role="button" tabindex="0" aria-label="ملف '+esc(nm)+'"':"";return'<span class="jf-av"'+attr+'>'+(a.gu&&typeof chAv==="function"?chAv(a.gu,nm):esc(nm.charAt(0)))+'</span>'}
 function fProfAttr(o){var a=fAuthor(o);return(a.gu||a.pid)?' data-a="prof" data-gu="'+esc(a.gu)+'" data-pid="'+esc(a.pid)+'"':""}
 function frOpenByUid(gu,pid){var n=++frSeq;if(FQ.demo){if(pid&&DM[pid]){frFetch(pid);return}var k=Object.keys(DM).filter(function(x){return DM[x][0]===gu})[0];if(k){frFetch(k);return}toast("ملف هذا اللاعب غير متاح بوضع التجربة");return}
- if(pid&&PIDRE.test(pid)){vEnv().then(function(E){var F=E.F;function get(c,id){return vTmo(F.getDoc(F.doc(E.db,c,id)),15000).then(function(s){return s.exists()?s.data():null})}function opt(c,id){return get(c,id).catch(function(){return null})}return get("ids",pid).then(function(m){if(!m||!m.uid)throw{code:"none"};var u=String(m.uid);return Promise.all([get("leaderboard",u),opt("grants",u),opt("players",u),opt("pick",u)]).then(function(r){if(!r[0])throw{code:"none"};return{pid:pid,uid:u,me:E.uid,lb:r[0],g:r[1]||{},pl:r[2],pick:r[3]}})})}).then(function(p){if(n!==frSeq)return;frOpen(p)},function(e){if(n!==frSeq)return;var c=String(e&&e.code||"").replace("firestore/","");toast(c==="none"?"لا يوجد لاعب بهذا الـID":c==="signin"?"سجّل دخولك بكوكل من الإعدادات أولاً":"تعذّر الاتصال، حاول مرة ثانية")});return}
+ if(pid&&PIDRE.test(pid)){vEnv().then(function(E){var F=E.F;function get(c,id){return vTmo(F.getDoc(F.doc(E.db,c,id)),15000).then(function(s){return s.exists()?s.data():null})}function opt(c,id){return get(c,id).catch(function(){return null})}return get("ids",pid).then(function(m){if(!m||!m.uid)throw{code:"none"};var u=String(m.uid);return Promise.all([get("leaderboard",u),opt("grants",u),opt("players",u),opt("pick",u)]).then(function(r){if(!r[0])throw{code:"none"};return{pid:pid,uid:u,me:E.uid,lb:r[0],g:r[1]||{},pl:r[2],pick:r[3]}})})}).then(function(p){if(n!==frSeq)return;frOpen(p)},function(e){if(n!==frSeq)return;var c=String(e&&e.code||"").replace("firestore/","");if(c==="none"&&gu&&GURE.test(gu)){frOpenByUid(gu,"");return}toast(c==="none"?"لا يوجد لاعب بهذا الـID":c==="signin"?"سجّل دخولك بكوكل من الإعدادات أولاً":"تعذّر الاتصال، حاول مرة ثانية")});return}
  if(!gu||!GURE.test(gu)){toast("ملف هذا اللاعب غير متاح لهذا المنشور القديم");return}
  vEnv().then(function(E){var F=E.F;function get(c,id){return vTmo(F.getDoc(F.doc(E.db,c,id)),15000).then(function(s){return s.exists()?s.data():null})}function opt(c,id){return get(c,id).catch(function(){return null})}
   return Promise.all([get("leaderboard",gu),opt("grants",gu),opt("players",gu),opt("pick",gu),opt("uids",gu)]).then(function(r){if(!r[0])throw{code:"none"};var up=r[4]&&(r[4].pid||r[4].id)||"";return{pid:PIDRE.test(String(up))?String(up):"—",uid:gu,me:E.uid,lb:r[0],g:r[1]||{},pl:r[2],pick:r[3]}})})
@@ -15956,7 +15956,7 @@ function importBk(){return new Promise(function(res){var i=document.getElementBy
     var tgt=ex||q;if(tgt.m){var mk=tgt.m.k,e=md[mk];if(e&&typeof e.d==="string")jobs.push(mget(mk).then(function(b){if(b)return;var bl=d2b(e.d);if(bl)return mput(mk,bl)}))}});
    Promise.all(jobs).then(function(){if(!save()){res("تعذّر الحفظ، مساحة التخزين ممتلئة");return}paint(false);res(add?"تم استرجاع "+add+" منشور":"لا توجد منشورات جديدة")}).catch(function(){res("تعذّر الاسترجاع")})};
   r.readAsText(f)};i.click()})}
-function wire(){var pf=$("#jfpf");if(pf&&!pf._w){pf._w=1;pf.addEventListener("click",frClick)}var l=$("#jf");if(!l||l._w)return;l._w=1;l.addEventListener("click",fltClick);document.addEventListener("pointerdown",function o(e){if(!document.body.contains(l)){document.removeEventListener("pointerdown",o);return}if(!e.target.closest(".jf-sm,.jf-flt"))fltMenu(false)});l.addEventListener("click",onClick);l.addEventListener("click",frRowClick);l.addEventListener("submit",onSubmit);
+function wire(){var pf=$("#jfpf");if(pf&&!pf._w){pf._w=1;pf.addEventListener("click",frClick)}var l=$("#jf");if(!l||l._w)return;l._w=1;l.addEventListener("click",fltClick);l.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){var t=e.target&&e.target.closest&&e.target.closest("[data-a=\"prof\"]");if(t){e.preventDefault();frOpenByUid(t.dataset.gu||"",t.dataset.pid||"")}}});document.addEventListener("pointerdown",function o(e){if(!document.body.contains(l)){document.removeEventListener("pointerdown",o);return}if(!e.target.closest(".jf-sm,.jf-flt"))fltMenu(false)});l.addEventListener("click",onClick);l.addEventListener("click",frRowClick);l.addEventListener("submit",onSubmit);
  var sh=l.closest(".lg-shell")||document;var c=$("#jfc",sh),f=$(".jf-fab",sh);f&&f.addEventListener("click",onClick);
   var ad=$("#jfad",sh);if(ad){ad.addEventListener("click",frAddClick);ad.addEventListener("submit",onSubmit)}
   var fm=$("#jffm",sh);fm&&fm.addEventListener("click",function(e){var b=e.target.closest("[data-m]");if(!b)return;if(b.dataset.m==="add")frAddOpen();else if(b.dataset.m==="grp")gpOpen()});
@@ -16063,9 +16063,9 @@ function nApply(k,m,d){var a=k.split("/"),h=a[0],pid=a[1],p,c,i;
  else if(h==="v"){i=m.i;if(!UIDRE.test(String(a[2]))||a[2]===uid()||!p.pl||!Number.isInteger(i)||i<0||i>=p.pl.o.length)return;p.pl.v=p.pl.v||{};p.pl.v[a[2]]=i;nChg(pid)}}
 function nDrain(pid){var a=nOb[pid];if(!a)return;delete nOb[pid];nObN-=a.length;a.forEach(function(x){nApply(x[0],x[1],x[2])})}
 function nAddP(m,pid){var q=cleanP(Object.assign({},m,{id:pid,cm:[],lk:{}})),x;if(!q)return;delete q.pn;delete q.lc;if(q.pl)q.pl.v={};
- x=find(pid);if(x){if(x.uid===q.uid&&x.uid!==uid()&&q.m&&x.m&&q.m.n!=null&&x.m.n!==q.m.n){x.m.n=q.m.n;nChg(pid)}return}
+ x=find(pid);if(x){var ch=0;if(x.uid===q.uid){if(q.gu&&!x.gu){x.gu=q.gu;ch=1}if(q.pid&&!x.pid){x.pid=q.pid;ch=1}if(x.uid!==uid()&&q.m&&x.m&&q.m.n!=null&&x.m.n!==q.m.n){x.m.n=q.m.n;ch=1}}if(ch)nChg(pid);return}
  if(Date.now()-q.ts>NAGE)return;posts.push(q);applyFm();if(!find(pid))return;nNw=1;nChg(pid);nDrain(pid)}
-function nAddC(p,m,cid){var q;if(!IDRE.test(String(cid))||nTomb[cid]||findC(p,cid))return;q=cleanC(Object.assign({},m,{id:cid,lk:{}}));if(!q||(p.cm||[]).length>=2000)return;
+function nAddC(p,m,cid){var q,ex;if(!IDRE.test(String(cid))||nTomb[cid])return;q=cleanC(Object.assign({},m,{id:cid,lk:{}}));if(!q)return;ex=findC(p,cid);if(ex){var ch=0;if(ex.uid===q.uid){if(q.gu&&!ex.gu){ex.gu=q.gu;ch=1}if(q.pid&&!ex.pid){ex.pid=q.pid;ch=1}}if(ch)nChg(p.id);return}if((p.cm||[]).length>=2000)return;
  if((fmods()[cid]||{}).z)return;p.cm=p.cm||[];p.cm.push(q);p.cm.sort(function(x,y){return x.ts-y.ts});nChg(p.id);nDrain(p.id)}
 /* screen and storage updates, batched */
 function nSch(){if(!nRt)nRt=setTimeout(nLive,600);if(!nPt)nPt=setTimeout(nPersist,1500)}
