@@ -3,8 +3,8 @@
 ╔════════════════════════════════════════════════════════════╗
 ║  ZAR — بروتوكول الإصدار / VERSION PROTOCOL  (اقرأه أولاً)  ║
 ╚════════════════════════════════════════════════════════════╝
-ZAR_VERSION=1.6.22
-JALSA_VERSION=1.6.22  (سطر توافق: حتى تلتقط النسخ القديمة المثبتة التحديث)
+ZAR_VERSION=1.6.23
+JALSA_VERSION=1.6.23  (سطر توافق: حتى تلتقط النسخ القديمة المثبتة التحديث)
 
 نظام الإصدار: MAJOR.MINOR.PATCH (ثلاثة أرقام صحيحة، بدون أصفار بادئة).
   PATCH (1.2.0 → 1.2.1): إصلاح أخطاء أو تعديل صغير.
@@ -3434,7 +3434,7 @@ else{const g=s.g,to=new V3(g.position.x+Math.sin(g.rotation.y)*.4,2.2,g.position
 {const d=((arA-ar.rotation.y+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;if(ar.visible&&Math.abs(d)>.003)_mv=1;ar.rotation.y+=d*K(.12);ar.position.y=1.66;}
 if(room&&G&&now-lastYw>130){const yy=+Math.max(-1,Math.min(1,yawO*.8)).toFixed(2),pp=+(-pitO*.8).toFixed(2);if(Math.abs(yy-sy)>.04||Math.abs(pp-sp)>.04){sy=yy;sp=pp;lastYw=now;room.presence({yw:yy,pt:pp})}}{const mq=G&&G.hp&&G.hp.md;TBL.visible=!(mq==="d"||mq==="j"||mq==="z"||mq==="v"||mq==="n"||mq==="x")}tdraw(now);if(window.__rt)__rt(t,dt);lamp.intensity=(window.__rtL||1);if(!(window.CRT&&CRT.on)&&!window.__jcwOn&&__shDirty(window.CIN&&CIN.on&&CIN.sc?CIN.sc:S,cam))R.shadowMap.needsUpdate=true;loop._mv=_mv;loop._mh=_mh;shakeUpd(now);if(!window.__jcwOn)R.render(window.CIN&&CIN.on&&CIN.sc?CIN.sc:S,cam);if(window.ZYT)ZYT.pos();if(J3.hid)J3.show()})();
 // ---- multiplayer
-const VER="1.6.22",VK={};let name=(()=>{try{return(localStorage.getItem("fg_name")||"").slice(0,12)}catch(e){return""}})(),hadHost=false,lastKey="",scored=-1,cur=null,isHost=false,code="",seed=0,adv=false,tG=0,tQ=0,tS=0,seen={},drank={},deadVis={},lastR="",fRdy=false,tR=0,gseed=null,lobT=0,kicked=false,pend=null,FE=0,WL=null,tE=0,lastRl=null,exs="",qx=null;
+const VER="1.6.23",VK={};let name=(()=>{try{return(localStorage.getItem("fg_name")||"").slice(0,12)}catch(e){return""}})(),hadHost=false,lastKey="",scored=-1,cur=null,isHost=false,code="",seed=0,adv=false,tG=0,tQ=0,tS=0,seen={},drank={},deadVis={},lastR="",fRdy=false,tR=0,gseed=null,lobT=0,kicked=false,pend=null,FE=0,WL=null,tE=0,lastRl=null,exs="",qx=null;
 let gT0=0,aloneT=0,endS=0,lastPN=0,wDone=-1,wPen=-1,wAcc=0,wTk=0,wBusy=0;
 const GEL=()=>gT0?performance.now()-gT0:0,gdone=hp=>GEL()>=hp.gt*1000-2000;
 function endLow(pl,hp,alive,now){if(!(hp.n0>=2&&alive.length<=1)){aloneT=0;return false}if(pl.length>=2)return true;if(!aloneT)aloneT=now;return now-aloneT>12000}
@@ -5612,7 +5612,7 @@ window.dcFace=function(w,i,c){const q=P[c]||P.n;
 return`<svg class="dsv" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" style="--ea:${q.a};--eb:${q.b};--ec:${q.c};--ek:${q.k};--eh:${q.h}"><use href="#cnEye" width="100" height="100"/></svg>`}})();
 </script>
 <script id="voice">
-(()=>{const RMX=()=>room||window.__lb||null;const VC={};let AX=null,SD=null,MS=null,on=false,rm=null,LA=null,LB=null,LS=0,HO=false,HF=null;
+(()=>{const RMX=()=>window.__zarCallRoom||room||window.__lb||null;const VC={};let AX=null,SD=null,MS=null,on=false,rm=null,LA=null,LB=null,LS=0,HO=false,HF=null;
 const VRETRY={},VDIAG={};let lastVoiceDiag=0;const VOICE_SETUP_TIMEOUT=15000,VOICE_DISCONNECT_GRACE=15000;
 const voiceDiag=(c,reason,extra)=>{const pc=c&&c.peerConnection;const ice=pc&&pc.iceConnectionState||"unknown",conn=pc&&pc.connectionState||"unknown";
 const key=[c&&c.peer,reason,ice,conn,extra||""].join("|");if(VDIAG[key])return;VDIAG[key]=Date.now();
@@ -5664,7 +5664,7 @@ window.JMIC={on:()=>PF,hint:()=>ER&&!PF?'<span class="s-mic-error">'+String(ER).
 async toggle(){if(PF){pref(0);ER="";if(on)await mic(0);release();return}try{if(!(MS&&MS.active)){let gr=false;try{if(navigator.permissions&&navigator.permissions.query){const st=await navigator.permissions.query({name:"microphone"});gr=st&&st.state==="granted"}}catch(e){}if(!gr){const s=await gum();s.getTracks().forEach(t=>t.stop())}}ER="";pref(1)}catch(e){fail(e)}}};
 let AQ=null;
 /*MAFV*/
-const MF=()=>{try{return!!(G&&G.hp&&G.hp.md==="m")}catch(e){return false}},/* v41: voice in every mode. GN = any RMX() mode other than court/mafia (they keep their own rules); same screens as the general chat: not ranked, not s2, not the join overlay. */GN=()=>{try{if(!room&&window.__lb)return true;if(document.body.classList.contains("jf-private-call")&&RMX())return true;if(J()||MF()||!RMX())return false;const d=document,o=d.getElementById("ov");if(d.querySelector("#rkfs.on")||d.body.classList.contains("rkm-open")||d.body.classList.contains("s2"))return false;if(o&&o.style.display==="flex"&&o.classList.contains("jn"))return false;return true}catch(e){return false}},VM=()=>!!RMX()&&(J()||MF()||GN());
+const MF=()=>{try{return!!(G&&G.hp&&G.hp.md==="m")}catch(e){return false}},/* v41: voice in every mode. GN = any RMX() mode other than court/mafia (they keep their own rules); same screens as the general chat: not ranked, not s2, not the join overlay. */GN=()=>{try{if(window.__zarCallRoom)return true;if(!room&&window.__lb)return true;if(document.body.classList.contains("jf-private-call")&&RMX())return true;if(J()||MF()||!RMX())return false;const d=document,o=d.getElementById("ov");if(d.querySelector("#rkfs.on")||d.body.classList.contains("rkm-open")||d.body.classList.contains("s2"))return false;if(o&&o.style.display==="flex"&&o.classList.contains("jn"))return false;return true}catch(e){return false}},VM=()=>!!RMX()&&(J()||MF()||GN());
 const mPhase=()=>{try{const t=G.hp.state;return t==="mnight"?"n":/^m(morn|day|def|vote|res|boy)$/.test(t)?"d":""}catch(e){return""}};
 const mInfo=(hp,peer)=>{try{const i=mR(hp).indexOf(peer);if(i<0||!hp.mZ)return null;const r=mDe(hp,i);if(r<0)return null;return{al:mAl(hp,i),maf:r===1}}catch(e){return null}};
 const NF=()=>{try{const hp=G&&G.hp;if(!hp||hp.md!=="m"||hp.state!=="mnight")return false;const m=G.pl[G.mi];if(!m)return false;const i=mInfo(hp,m.peer);return!!i&&!i.maf}catch(e){return false}},DEAF=()=>HO||NF();
@@ -14893,7 +14893,7 @@ var CH_CALL=null,CH_CALL_TIMEOUT=45000,CH_CALL_JOIN_TIMEOUT=20000,CH_CALL_SKEW=1
 /* Incoming detection owns no UI or room: hand off only through CH_CALL.
    Unread subscriptions have a 30-chat cap/read-time boundary; the open-chat
    subscription has a history limit. Neither guarantees call delivery. */
-var CH_CALL_IN={},CH_CALL_SEEN=Object.create(null),CH_CALL_USER="";
+var CH_CALL_IN={},CH_CALL_SEEN=Object.create(null),CH_CALL_GSEEN=Object.create(null),CH_CALL_USER="";
 /* Call-owned ringing only: no shared game audio nodes and no permanent timers/contexts. */
 var CH_CALL_RING=null,CH_CALL_VIB=null;
 function chCallRinging(s){return CH_CALL===s&&s.role==="callee"&&s.status==="pending"&&!s.accepting&&!s.ending&&!!(s.incomingEl&&s.incomingEl.isConnected)&&ntm()-s.callTimestamp<CH_CALL_TIMEOUT}
@@ -15019,10 +15019,10 @@ function chCallIncomingUI(s){
 function chCallIncomingRender(s){
  var old=document.getElementById("jfincoming");if(old)old.remove();var e=document.createElement("div");
  e.id="jfincoming";e.className="jf-incoming compact";e.dir=chT("rtl","ltr");e.setAttribute("data-nt","");e.setAttribute("role","region");e.setAttribute("aria-label",chT("مكالمة صوتية واردة","Incoming voice call"));e.setAttribute("aria-describedby","jfincoming-status");
- e.innerHTML='<div class="jf-incoming-card" role="button" tabindex="0"><div class="jf-incoming-av" id="jfincoming-avatar">'+chAv(s.friendId,s.friendName)+'</div><div class="jf-incoming-copy"><b class="jf-incoming-name" id="jfincoming-name"></b><span class="jf-incoming-status" id="jfincoming-status" role="status" aria-live="assertive" aria-atomic="true"></span></div><div class="jf-incoming-actions"><button type="button" class="jf-incoming-accept" id="jfincoming-accept" data-nt aria-label="Accept"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" class="jf-incoming-decline" id="jfincoming-decline" data-nt aria-label="Decline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div></div>';
+ e.innerHTML='<div class="jf-incoming-card" role="button" tabindex="0"><div class="jf-incoming-av" id="jfincoming-avatar">'+(s.grp?gpAv(s.group,s.friendName):chAv(s.friendId,s.friendName))+'</div><div class="jf-incoming-copy"><b class="jf-incoming-name" id="jfincoming-name"></b><span class="jf-incoming-status" id="jfincoming-status" role="status" aria-live="assertive" aria-atomic="true"></span></div><div class="jf-incoming-actions"><button type="button" class="jf-incoming-accept" id="jfincoming-accept" data-nt aria-label="Accept"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" class="jf-incoming-decline" id="jfincoming-decline" data-nt aria-label="Decline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div></div>';
  $(".jf-incoming-name",e).textContent=s.friendName;
  var card=$(".jf-incoming-card",e);
- function openCallerChat(){if(s.friendId&&!(CH&&!CH.grp&&CH.u===s.friendId)){try{chOpen(s.friendId,s.friendName)}catch(x){}}}
+ function openCallerChat(){chCallOpenChat(s,true)}
  card.onclick=function(ev){if(ev&&ev.target&&ev.target.closest&&ev.target.closest(".jf-incoming-actions"))return;openCallerChat()};
  card.onkeydown=function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();openCallerChat()}};
  $(".jf-incoming-accept",e).onclick=function(ev){if(ev)ev.stopPropagation();chCallAccept(s.code)};
@@ -15033,23 +15033,39 @@ function chCallIncomingStop(){
  Object.keys(CH_CALL_IN).forEach(function(u){var w=CH_CALL_IN[u];delete CH_CALL_IN[u];if(w.off)w.off()});
  if(CH_CALL&&CH_CALL.role==="callee"&&CH_CALL.status==="pending")chCallEnd("ended")
 }
+function chCallGroupIncoming(g,v){
+ if(!g||!v||typeof v!=="object"||typeof v.id!=="string"||!/^[A-Za-z0-9_-]{1,80}$/.test(v.id)||!/^[0-9]{4}$/.test(String(v.code||"")))return;
+ var members=Array.isArray(g.m)?g.m:[],t=Number(v.t),now=ntm();
+ if(!FQ.u||v.by===FQ.u||members.indexOf(FQ.u)<0||members.indexOf(v.by)<0||!isFinite(t)||t>now+CH_CALL_SKEW||now-t>CH_CALL_TIMEOUT)return;
+ var key=FQ.u+"|"+g.id+"|"+v.id;if(CH_CALL_GSEEN[key]||CH_CALL)return;
+ CH_CALL_GSEEN[key]=1;
+ var names=g.n||{},nm=gpName(g),parts=members.map(function(uid){return{uid:uid,name:uid===FQ.u?chT("أنت","You"):String(names[uid]||"لاعب"),peer:"",self:uid===FQ.u,active:uid===FQ.u}});
+ var s={id:"zar-gcall-in-"+v.id,callId:v.id,role:"callee",grp:true,groupId:g.id,group:g,hostUid:v.by,friendId:"g:"+g.id,friendName:nm,participants:parts,code:String(v.code),messageId:"",status:"pending",callTimestamp:t,createdAt:Date.now(),callingAt:0,startedAt:0,timers:{timeout:0,monitor:0,duration:0},listeners:{pagehide:null},room:null,chat:{u:"g:"+g.id,n:nm,grp:g,col:"grp",id:g.id},el:null,ending:0,accepting:0,entered:0,voice:false,signalTimestamp:t};
+ CH_CALL=s;chCallIncomingUI(s);chCallRingStart(s);chCallVibrateStart(s);
+ s.listeners.pagehide=function(e){if(!e.persisted&&CH_CALL===s)chCallEnd("ended")};window.addEventListener("pagehide",s.listeners.pagehide);
+ s.timers.timeout=setTimeout(function(){if(CH_CALL===s&&s.status==="pending")chCallEnd("expired")},Math.max(0,CH_CALL_TIMEOUT-(now-t)))
+}
 function chCallIncomingSync(){
- if(FQ.demo||!FQ.u||document.hidden||!FQ.off.length)return;
- if(CH_CALL_USER!==FQ.u){CH_CALL_USER=FQ.u;CH_CALL_SEEN=Object.create(null)}
+ if(FQ.demo||!FQ.u)return;
+ if(CH_CALL_USER!==FQ.u){CH_CALL_USER=FQ.u;CH_CALL_SEEN=Object.create(null);CH_CALL_GSEEN=Object.create(null)}
+ if(CH_CALL&&CH_CALL.grp&&(CH_CALL.role==="callee"||CH_CALL.groupPublished)){
+  var live=FQ.grp&&FQ.grp[CH_CALL.groupId],cv=live&&live.vcall;
+  if(!live||!Array.isArray(live.m)||live.m.indexOf(FQ.u)<0||!cv||cv.id!==CH_CALL.callId||ntm()-Number(cv.t||0)>CH_CALL_TIMEOUT)chCallEnd("remote");
+ }
+ if(document.hidden||!FQ.off.length)return;
+ Object.keys(FQ.grp||{}).forEach(function(id){var g=FQ.grp[id],v=g&&g.vcall;if(v)chCallGroupIncoming(g,v)});
  var want=Object.create(null),allF=gpFriends().filter(function(f){return frRel(f.u)==="ok"}).sort(function(a,b){return unT(b.u)-unT(a.u)||(a.u<b.u?-1:1)}).slice(0,CH_CALL_IN_LIVE);allF.forEach(function(f){want[f.u]=f.n});
  Object.keys(CH_CALL_IN).forEach(function(u){if(!Object.prototype.hasOwnProperty.call(want,u)){var w=CH_CALL_IN[u];delete CH_CALL_IN[u];if(w.off)w.off()}});
- if(CH_CALL&&(frRel(CH_CALL.friendId)!=="ok"||(CH_CALL.role==="callee"&&CH_CALL.status==="pending"&&chMuted(CH_CALL.friendId))))chCallEnd("ended");
+ if(CH_CALL&&!CH_CALL.grp&&(frRel(CH_CALL.friendId)!=="ok"||(CH_CALL.role==="callee"&&CH_CALL.status==="pending"&&chMuted(CH_CALL.friendId))))chCallEnd("ended");
  Object.keys(want).forEach(function(u){
   if(CH_CALL_IN[u]){CH_CALL_IN[u].name=want[u];return}
   var w={user:FQ.u,g:FQ.g,name:want[u],since:0,ready:0,off:null};CH_CALL_IN[u]=w;
   vEnv().then(function(E){return soWait(E).then(function(){
    if(CH_CALL_IN[u]!==w||w.g!==FQ.g||E.uid!==FQ.u||w.user!==FQ.u||document.hidden)return;
    var F=E.F;w.since=ntm()-5000;
-   /* One necessary call subscription per accepted friend, no polling, no
-      read-marker dependency, no limit that could hide a call in a burst. */
-   w.off=F.onSnapshot(F.query(F.collection(E.db,"dm",[E.uid,u].sort().join("_"),"m"),F.where("t",">",w.since),F.orderBy("t"),F.limitToLast(50)),function(s){
+   w.off=F.onSnapshot(F.query(F.collection(E.db,"dm",[E.uid,u].sort().join("_"),"m"),F.where("t",">",w.since),F.orderBy("t"),F.limitToLast(50)),function(snap){
     if(CH_CALL_IN[u]!==w||w.g!==FQ.g||w.user!==FQ.u||document.hidden)return;
-    chCallIncomingSnapshot(u,w,s)
+    chCallIncomingSnapshot(u,w,snap)
    },function(e){if(CH_CALL_IN[u]!==w)return;delete CH_CALL_IN[u];if(w.off)w.off();console.warn("[ZAR incoming call]",e)})
   })}).catch(function(e){if(CH_CALL_IN[u]===w){delete CH_CALL_IN[u];console.warn("[ZAR incoming call]",e)}})
  })
@@ -15074,12 +15090,41 @@ function chCallIncoming(u,w,m,id){
  var code=/^zar-call:(\d{4})$/.exec(m.x),now=ntm(),t=m.t;
  if(!code||m.w||m.f!==u||u===FQ.u||frRel(u)!=="ok"||chMuted(u)||typeof t!=="number"||!isFinite(t)||t<=w.since||t>now+CH_CALL_SKEW||now-t>CH_CALL_TIMEOUT)return;
  if(CH_CALL){if(!FQ.demo)chCallSignal({u:u},code[1],1).catch(function(e){console.warn("[ZAR call busy]",e)});return}
- var s={id:"zar-call-in-"+id,role:"callee",friendId:u,friendName:String(w.name||"لاعب"),code:code[1],messageId:id,status:"pending",callTimestamp:t,createdAt:Date.now(),callingAt:0,startedAt:0,timers:{timeout:0,monitor:0,duration:0},listeners:{pagehide:null},room:null,chat:null,el:null,ending:0,accepting:0,entered:0,voice:false};
+ var nm=String(w.name||"لاعب"),s={id:"zar-call-in-"+id,role:"callee",friendId:u,friendName:nm,hostUid:u,code:code[1],messageId:id,status:"pending",callTimestamp:t,createdAt:Date.now(),callingAt:0,startedAt:0,timers:{timeout:0,monitor:0,duration:0},listeners:{pagehide:null},room:null,chat:{u:u,n:nm,grp:null,col:"dm",id:[FQ.u,u].sort().join("_")},el:null,ending:0,accepting:0,entered:0,voice:false};
  CH_CALL=s;chCallIncomingUI(s);chCallRingStart(s);chCallVibrateStart(s);chCallMessagesWatch(s);
  s.listeners.pagehide=function(e){if(!e.persisted&&CH_CALL===s)chCallEnd("ended")};window.addEventListener("pagehide",s.listeners.pagehide);
  s.timers.timeout=setTimeout(function(){if(CH_CALL===s&&s.status==="pending")chCallEnd("expired")},Math.max(0,CH_CALL_TIMEOUT-(now-t)))
 }
-function chCallRoom(){try{if(typeof room!=="undefined"&&room)return room}catch(e){}return window.__lb||null}
+function chCallRoom(){if(window.__zarCallRoom)return window.__zarCallRoom;try{if(typeof room!=="undefined"&&room)return room}catch(e){}return window.__lb||null}
+/* Voice calls own a PeerJS room without touching the live game's room, mode, timers or state. */
+async function chCallDirectRoom(host,max,wanted){
+ var api=await claude.use(),tries=host?8:1,last=null;
+ for(var i=0;i<tries;i++){
+  var cc=host?String(Math.floor(Math.random()*10000)).padStart(4,"0"):String(wanted||"");
+  if(!/^\d{4}$/.test(cc))throw new Error("Invalid call room code");
+  var rr=await api.join("fg-"+cc),pp=null;
+  try{pp=rr&&rr.pr&&rr.pr()}catch(e){}
+  var hid="zar-fgq-"+cc;
+  if(!pp||!pp.id){try{rr&&rr.leave&&rr.leave()}catch(e){}throw new Error("Call PeerJS identity unavailable")}
+  if(host?pp.id!==hid:pp.id===hid){try{rr.leave()}catch(e){}last=new Error(host?"Call room code collision":"Call room host unavailable");if(host)continue;throw last}
+  try{
+   await rr.presence({name:String(me()||"لاعب").slice(0,24),host:host?1:0,max:Math.max(2,Math.min(20,max||2)),state:"lobby",callUid:FQ.u,v:VER,bot:false});
+   window.__zarCallRoom=rr;
+   return{room:rr,code:cc};
+  }catch(e){try{rr.leave()}catch(x){}throw e}
+ }
+ throw last||new Error("Could not create a free call room")
+}
+function chCallOpenChat(s,force){
+ if(!s||!s.friendId||(!force&&CH))return false;
+ try{
+  if(s.grp){var g=(FQ.grp&&FQ.grp[s.groupId])||s.group||(s.chat&&s.chat.grp);if(!g||!(g.m||[]).includes(FQ.u))return false;if(CH&&CH.grp&&CH.grp.id===g.id)return true;chOpen("",gpName(g)||s.friendName,g);return true}
+  if(frRel(s.friendId)!=="ok")return false;if(CH&&!CH.grp&&CH.u===s.friendId)return true;chOpen(s.friendId,s.friendName);return true;
+ }catch(e){console.warn("[ZAR call chat restore]",e);return false}
+}
+function chCallAnyVoice(s){
+ var ok=false;try{var p=s.room&&s.room.pr&&s.room.pr(),k=p&&p.connections;if(!k)return false;Object.keys(k).forEach(function(id){(k[id]||[]).forEach(function(c){var pc=c&&c.type==="media"&&c.peerConnection,ic=pc&&pc.iceConnectionState;if(pc&&(pc.connectionState==="connected"||ic==="connected"||ic==="completed"))ok=true})})}catch(e){}return ok
+}
 function chCallSignal(c,code,decline){
  var m={f:FQ.u,x:(decline?"zar-calld:":"zar-call:")+code,t:ntm()};
  if(FQ.demo){m.id=rid();chDemoSet(c,(chDemo[c.u]||[]).concat(m));return Promise.resolve(m)}
@@ -15197,7 +15242,7 @@ function chCallBubbleUpdate(s){
  if(b._who!==who){
   b._who=who;
   var av=$(".jf-cb-av",b);
-  if(av)av.innerHTML=who==="peer"?chAv(s.friendId,s.friendName):chAv(FQ.u,chCallMyName()||"?");
+  if(av)av.innerHTML=who==="peer"?(s.grp?gpAv(s.group,s.friendName):chAv(s.friendId,s.friendName)):chAv(FQ.u,chCallMyName()||"?");
  }
  chCallPopUpdate(s)
 }
@@ -15229,7 +15274,7 @@ function chCallPopToggle(s){
  $(".jf-cp-name",p).textContent=s.friendName;
  $(".jf-cp-app",p).onclick=function(){chCallRestore(s)};
  $(".jf-cp-open",p).onclick=function(){chCallRestore(s)};
- $(".jf-cp-chat",p).onclick=function(){chCallPopClose();if(!(CH&&!CH.grp&&CH.u===s.friendId))chOpen(s.friendId,s.friendName)};
+ $(".jf-cp-chat",p).onclick=function(){chCallPopClose();chCallOpenChat(s,true)};
  var _h=$(".jf-cp-hang",p);if(_h)_h.onclick=function(){chCallEnd("ended")};
  $(".jf-cp-end",p).onclick=function(){chCallEnd("ended")};
  $(".jf-cp-mic",p).onclick=function(){
@@ -15298,16 +15343,8 @@ function chCallBubbleCreate(s){
 }
 function chCallMinimize(s,openChat){
  if(!s||CH_CALL!==s||s.ending||!s.el)return;
- s.minimized=true;
- s.el.classList.add("jf-call-min");
- document.body.classList.remove("jf-private-call");
- chCallBubbleCreate(s);
- if(openChat&&s.friendId){
-  try{
-   if(s.grp){var _g=(s.chat&&s.chat.grp)||(FQ&&FQ.grp&&FQ.grp[s.groupId])||null;if(_g&&!(CH&&CH.grp&&CH.u===s.friendId))chOpen(s.friendId,s.friendName,_g)}
-   else if(!(CH&&!CH.grp&&CH.u===s.friendId))chOpen(s.friendId,s.friendName)
-  }catch(e){}
- }
+ s.minimized=true;s.el.classList.add("jf-call-min");document.body.classList.remove("jf-private-call");chCallBubbleCreate(s);
+ if(openChat)chCallOpenChat(s,true)
 }
 function chCallRestore(s){
  if(!s||CH_CALL!==s||s.ending||!s.el)return;
@@ -15364,7 +15401,7 @@ function chCallRenderTiles(s,e){
 }
 function chCallUI(s){
  chCallAlertStop(s);var old=document.getElementById("jfcall");if(old)old.remove();var inc=document.getElementById("jfincoming");if(inc)inc.remove();s.incomingEl=null;document.body.classList.remove("jf-incoming-open");
- var e=document.createElement("div");e.id="jfcall";e.className="jf-call";e.dir=chT("rtl","ltr");e.setAttribute("data-nt","");e.setAttribute("role","dialog");e.setAttribute("aria-modal","true");e.setAttribute("aria-label",chT("مكالمة صوتية خاصة","Private voice call"));e.setAttribute("aria-describedby","jfcall-status");
+ var e=document.createElement("div");e.id="jfcall";e.className="jf-call";e.dir=chT("rtl","ltr");e.setAttribute("data-nt","");e.setAttribute("role","dialog");e.setAttribute("aria-modal","true");e.setAttribute("aria-label",s.grp?chT("مكالمة صوتية جماعية","Group voice call"):chT("مكالمة صوتية خاصة","Private voice call"));e.setAttribute("aria-describedby","jfcall-status");
  var mn="",pc=["#123f5c","#14503a","#40295f","#5a3b10","#0f4a4f","#4a1f4a"],hh=0,kk=String(s.friendId||""),ii;try{mn=localStorage.getItem("fg_name")||""}catch(x){}for(ii=0;ii<kk.length;ii++)hh=(hh*31+kk.charCodeAt(ii))|0;
  e.innerHTML='<button type="button" class="jf-call-back" id="jfcall-back" data-nt aria-label="'+chT("رجوع","Back")+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div class="jf-call-card"><div class="jf-call-head"><span class="jf-call-status" id="jfcall-status" role="status" aria-live="polite" aria-atomic="true"></span><strong class="jf-call-time" id="jfcall-time" dir="ltr" hidden></strong><small class="jf-call-room" id="jfcall-room" dir="ltr" hidden></small></div><div class="jf-call-tiles"></div><div class="jf-call-controls"><button type="button" class="jf-call-mute" id="jfcall-mute" data-nt aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/><path class="jf-call-sl" d="M4 4l16 16"/></svg></button><button type="button" class="jf-call-deaf on" id="jfcall-deaf" data-nt aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/><path class="jf-call-sl" d="M4 4l16 16"/></svg></button><button type="button" class="jf-call-end" id="jfcall-end" data-nt aria-label="End"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></button></div></div>';
  chCallRenderTiles(s,e);
@@ -15394,34 +15431,40 @@ function chCallVoice(s){
 }
 /* Callee: connected only after the room lifecycle confirmed us inside the caller's own room (same CODE). */
 function chCallPollIn(s){
- var cc="",hh=false,a;try{cc=String(code||"")}catch(e){}
- if(chCallRoom()!==s.room||cc!==s.code){
-  var was=!!s.startedAt;chCallEnd(was?"ended":"failed");
-  toast(was?chT("انتهت المكالمة","Call ended"):chT("تعذّر الانضمام للمكالمة","Couldn't join the call"),was?undefined:"bad");return
- }
- try{a=s.room.peers()}catch(e){chCallEnd("failed");return}
- try{hh=typeof hadHost!=="undefined"&&!!hadHost}catch(e){}
+ if(chCallRoom()!==s.room){var was=!!s.startedAt;chCallEnd(was?"ended":"failed");toast(was?chT("انتهت المكالمة","Call ended"):chT("تعذّر الانضمام للمكالمة","Couldn't join the call"),was?undefined:"bad");return}
+ var a;try{a=s.room.peers()}catch(e){chCallEnd("failed");return}
  var hid="zar-fgq-"+s.code,host=false,self=false;
- a.forEach(function(p){var r=p&&p.presence;if(!r||!r.name)return;if(p.sameTab)self=true;else if(p.peer===hid&&r.host&&(!r.callUid||r.callUid===s.friendId))host=true});
- if(host&&self&&hh)chCallConnected(s,hid);
- else if(s.startedAt){chCallEnd("ended");return}
+ a.forEach(function(p){var r=p&&p.presence;if(!r||!r.name)return;if(p.sameTab)self=true;else if(p.peer===hid&&r.host&&r.callUid===s.hostUid)host=true});
+ if(host&&self)chCallConnected(s,hid);else if(s.startedAt&&!host){chCallEnd("ended");return}
  if(chCallVoiceCheck(s))chCallDraw(s)
+}
+function chCallGroupPoll(s){
+ if(chCallRoom()!==s.room){chCallEnd("ended");return}
+ var fresh=FQ.grp&&FQ.grp[s.groupId],g=fresh||s.group,v=fresh&&Object.prototype.hasOwnProperty.call(fresh,"vcall")?fresh.vcall:(s.group&&s.group.vcall);
+ if(!g||!Array.isArray(g.m)||g.m.indexOf(FQ.u)<0){chCallEnd("remote");return}
+ if((s.role==="callee"||s.groupPublished)&&(!v||v.id!==s.callId||ntm()-Number(v.t||0)>CH_CALL_TIMEOUT)){chCallEnd("remote");return}
+ var peers;try{peers=s.room.peers()||[]}catch(e){chCallEnd("failed");return}
+ var names=g.n||{},active=Object.create(null),uids=g.m.slice();
+ peers.forEach(function(p){var r=p&&p.presence,uid=r&&r.callUid;if(!p||p.sameTab||!r||!r.name||r.bot||uids.indexOf(uid)<0)return;active[uid]=p});
+ if(s.role==="caller"&&s.room.kick){peers.forEach(function(p){var r=p&&p.presence;if(p&&!p.sameTab&&r&&r.name&&!r.bot&&uids.indexOf(r.callUid)<0){try{s.room.kick(p.peer)}catch(e){}}})}
+ s.participants=uids.map(function(uid){var p=active[uid];return{uid:uid,name:uid===FQ.u?chT("أنت","You"):String(names[uid]||"لاعب"),peer:p?p.peer:"",self:uid===FQ.u,active:uid===FQ.u||!!p}});
+ var rem=Object.keys(active).map(function(uid){return active[uid]}).filter(Boolean);
+ if(rem.length&&!s.startedAt)chCallConnected(s,rem[0].peer);
+ s.voice=chCallAnyVoice(s);if(s.voice)s.lastVoiceAt=Date.now();
+ chCallDraw(s)
 }
 function chCallPoll(s){
  if(CH_CALL!==s||s.ending)return;
  if(s.owner&&s.owner!==FQ.u){chCallEnd("failed");return}
  if(!FQ.u||(!s.grp&&frRel(s.friendId)!=="ok")){chCallEnd("ended");toast(chT("انتهت المكالمة","Call ended"));return}
- if(s.grp){if(s.room&&chCallRoom()!==s.room){chCallEnd("ended");return}chCallDraw(s);return}
+ if(s.grp){chCallGroupPoll(s);return}
  if(s.role==="callee"){chCallPollIn(s);return}
- var cc="";try{cc=String(code||"")}catch(e){}
- if(chCallRoom()!==s.room||cc!==s.code){chCallEnd("ended");return}
+ if(chCallRoom()!==s.room){chCallEnd("ended");return}
  var a;try{a=s.room.peers()}catch(e){chCallEnd("failed");return}
  var remote=a.find(function(p){return!p.sameTab&&p.presence&&p.presence.name&&!p.presence.bot&&p.presence.callUid===s.friendId&&(!s.remotePeer||p.peer===s.remotePeer)});
- /* مكالمة خاصة = لاعبين فقط مع التحقق من هوية الصديق عبر callUid؛ أي طرف ثالث أو منتحل يُطرد مرة واحدة */
  var keep=s.remotePeer||(remote&&remote.peer);
  if(typeof s.room.kick==="function"){s.kicked=s.kicked||{};a.forEach(function(p){if(!p.sameTab&&p.peer!==keep&&p.presence&&p.presence.name&&!p.presence.bot&&p.presence.callUid!==s.friendId&&!s.kicked[p.peer]){s.kicked[p.peer]=1;try{s.room.kick(p.peer)}catch(e){}}})}
- if(remote)chCallConnected(s,remote.peer);
- else if(s.startedAt){chCallEnd("ended");toast(chT("انتهت المكالمة","Call ended"));return}
+ if(remote)chCallConnected(s,remote.peer);else if(s.startedAt){chCallEnd("ended");toast(chT("انتهت المكالمة","Call ended"));return}
  if(!chCallVoiceCheck(s))return;
  if(s.status==="calling"&&Date.now()-s.callingAt>=CH_CALL_TIMEOUT){chCallEnd("timeout");return}
  chCallDraw(s)
@@ -15446,45 +15489,32 @@ function chCallEndUI(s){
 /* FIX: إنهاء المكالمة لازم يكتمل دائماً (حتى لو تعثّر جزء منه أو انضغط القطع مرتين) */
 function chCallShield(ms){try{var d=document.createElement("div");d.style.cssText="position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483646;background:transparent;touch-action:none";var k=function(ev){ev.preventDefault();ev.stopPropagation()};["click","pointerdown","pointerup","touchstart","touchend","mousedown","mouseup"].forEach(function(t){d.addEventListener(t,k,true)});document.body.appendChild(d);setTimeout(function(){try{d.remove()}catch(e){}},ms||600)}catch(e){}}
 function chCallEnd(reason){
- var s=CH_CALL,again=!!(s&&s.ending),ok=true;
- chCallShield(650);
- try{chCallEnd0(reason)}catch(err){ok=false;console.warn("[ZAR call end]",reason,err)}
- if(ok&&!again)return;
+ var s=CH_CALL,again=!!(s&&s.ending);chCallShield(650);
+ try{chCallEnd0(reason||"ended");if(!again)return}catch(err){console.warn("[ZAR call end]",reason,err)}
  try{
-  var rm=s&&s.room;
-  try{if(rm&&rm!==window.__lb&&typeof rm.leave==="function")rm.leave()}catch(e){}
-  try{if(typeof room!=="undefined"&&room&&(!rm||room===rm))room=null}catch(e){}
-  var u=document.getElementById("jfcall");if(u)u.remove();
-  document.body.classList.remove("jf-private-call","jf-incoming-open");
-  try{chCallBubbleRemove()}catch(e){}
-  CH_CALL=null;
-  if(typeof home==="function")home()
+  var rm=s&&s.room;if(rm&&typeof rm.leave==="function")rm.leave();
+  if(rm&&window.__zarCallRoom===rm)window.__zarCallRoom=null;
+  var el=document.getElementById("jfcall");if(el)el.remove();var inc=document.getElementById("jfincoming");if(inc)inc.remove();
+  document.body.classList.remove("jf-private-call","jf-incoming-open");chCallBubbleRemove();CH_CALL=null;
+  if(s&&s.restoreMic&&window.JMIC&&window.JMIC.on&&window.JMIC.on()&&window.JMIC.toggle)window.JMIC.toggle();
+  if(s&&!s.minimized)setTimeout(function(){if(!CH)chCallOpenChat(s,false)},0)
  }catch(e){console.warn("[ZAR call end force]",e)}
 }
 function chCallEnd0(reason){
- var s=CH_CALL;if(!s){var _x=document.getElementById("jfcall");if(_x)_x.remove();document.body.classList.remove("jf-private-call");return}if(s.ending){try{var _e=document.getElementById("jfcall");if(_e)_e.remove();document.body.classList.remove("jf-private-call");chCallBubbleRemove();CH_CALL=null}catch(er){}return}var creating=s.status==="creating"||(s.role==="callee"&&!!s.entered&&!s.room);s.ending=1;
- if(s.role==="caller"){
-  var seconds=s.startedAt?Math.max(0,Math.floor((Date.now()-s.startedAt)/1000)):0;
-  s.finalX="zar-call-end:"+s.code+":"+(s.startedAt?"ended:"+("0"+Math.floor(seconds/60)).slice(-Math.max(2,String(Math.floor(seconds/60)).length))+":"+("0"+seconds%60).slice(-2):reason==="declined"?"declined":"missed")
- }
+ var s=CH_CALL;if(!s){var x=document.getElementById("jfcall");if(x)x.remove();document.body.classList.remove("jf-private-call","jf-incoming-open");return}
+ if(s.ending)return;s.ending=1;
+ if(s.role==="caller"&&!s.grp){var seconds=s.startedAt?Math.max(0,Math.floor((Date.now()-s.startedAt)/1000)):0;s.finalX="zar-call-end:"+s.code+":"+(s.startedAt?"ended:"+("0"+Math.floor(seconds/60)).slice(-Math.max(2,String(Math.floor(seconds/60)).length))+":"+("0"+seconds%60).slice(-2):reason==="declined"?"declined":"missed")}
  s.status=reason||"ended";chCallMicStop(s);if(s.timers.mic){clearTimeout(s.timers.mic);s.timers.mic=0}s.micBusy=0;
- if(s.dmOff){s.dmOff();s.dmOff=null}
- clearTimeout(s.timers.timeout);clearInterval(s.timers.monitor);clearInterval(s.timers.duration);s.timers.timeout=s.timers.monitor=s.timers.duration=0;
- if(s.listeners.pagehide)window.removeEventListener("pagehide",s.listeners.pagehide);s.listeners.pagehide=null;
- chCallBlockWatchStop();
- if(s.role==="callee"&&!s.startedAt&&(reason==="missed"||reason==="expired"||reason==="timeout"||reason==="remote"))chCallNavSet("missed");
- else if(CH_CALL_NAV_STATE==="ringing")chCallNavSet("");
- chCallAlertStop(s);chCallEndUI(s);CH_CALL=null;
- chCallFinishMessage(s);
- if(s.role==="callee"&&!s.room&&!s.entered)return;
- if(creating&&typeof hostCancel==="function")hostCancel();
- else{
-  var current=chCallRoom();try{if(s.room)s.room.leave()}catch(e){}
-  try{if(typeof room!=="undefined"&&room===s.room)room=null}catch(e){}
-  if((!current||current===s.room)&&typeof home==="function")home()
- }
+ if(s.dmOff){s.dmOff();s.dmOff=null}clearTimeout(s.timers.timeout);clearInterval(s.timers.monitor);clearInterval(s.timers.duration);s.timers.timeout=s.timers.monitor=s.timers.duration=0;
+ if(s.listeners.pagehide)window.removeEventListener("pagehide",s.listeners.pagehide);s.listeners.pagehide=null;chCallBlockWatchStop();
+ if(s.role==="callee"&&!s.startedAt&&(reason==="missed"||reason==="expired"||reason==="timeout"||reason==="remote"))chCallNavSet("missed");else if(CH_CALL_NAV_STATE==="ringing")chCallNavSet("");
+ chCallAlertStop(s);chCallEndUI(s);CH_CALL=null;chCallFinishMessage(s);
+ if(s.grp&&s.role==="caller"&&s.groupPublished&&!s.groupCleared){s.groupCleared=1;vEnv().then(function(E){return E.F.updateDoc(E.F.doc(E.db,"grp",s.groupId),{vcall:null})}).catch(function(e){console.warn("[ZAR group call clear]",e)})}
+ var rm=s.room;try{if(rm&&typeof rm.leave==="function")rm.leave()}catch(e){}
+ if(rm&&window.__zarCallRoom===rm)window.__zarCallRoom=null;
  if(s.restoreMic&&window.JMIC&&typeof window.JMIC.on==="function"&&typeof window.JMIC.toggle==="function"&&window.JMIC.on()){try{window.JMIC.toggle()}catch(e){}}
- if(reason==="timeout")toast(chT("لم يرد على المكالمة","No answer"),"bad")
+ if(reason==="timeout")toast(chT("لم يرد على المكالمة","No answer"),"bad");
+ if(!s.minimized)setTimeout(function(){if(!CH)chCallOpenChat(s,false)},950)
 }
 /* Caller: the friend answered with an ordinary DM "zar-calld:CODE". */
 function chCallDeclined(u,m){
@@ -15494,106 +15524,72 @@ function chCallDeclined(u,m){
 }
 /* Callee: decline the pending call. State is cleared first, so the same call can never be accepted afterwards. */
 function chCallDecline(cc){
- var s=CH_CALL;if(!s||s.role!=="callee"||s.status!=="pending")return false;
- if(cc!=null&&String(cc)!==s.code)return false;
- var u=s.friendId,c=s.code,live=ntm()-s.callTimestamp<CH_CALL_TIMEOUT;
- chCallEnd("declined");
- if(live&&!FQ.demo&&FQ.u&&frRel(u)==="ok"&&/^\d{4}$/.test(c))
-  chCallSignal({u:u},c,1).catch(function(e){console.warn("[ZAR call decline]",e)});
+ var s=CH_CALL;if(!s||s.role!=="callee"||s.status!=="pending")return false;if(cc!=null&&String(cc)!==s.code)return false;
+ var u=s.friendId,c=s.code,live=ntm()-s.callTimestamp<CH_CALL_TIMEOUT,isGroup=!!s.grp;chCallEnd("declined");
+ if(!isGroup&&live&&!FQ.demo&&FQ.u&&frRel(u)==="ok"&&/^\d{4}$/.test(c))chCallSignal({u:u},c,1).catch(function(e){console.warn("[ZAR call decline]",e)});
  return true
 }
 /* Callee: accept the pending call and join the caller's room through the normal enter()/room/voice lifecycle. */
 async function chCallAccept(cc){
- var s=CH_CALL;
- if(!s){toast(chT("المكالمة لم تعد متاحة","This call is no longer available"));return false}
+ var s=CH_CALL;if(!s){toast(chT("المكالمة لم تعد متاحة","This call is no longer available"));return false}
  if(s.role!=="callee"||s.status!=="pending"){if(s.role!=="callee"||s.status==="active")toast(chT("أنت داخل مكالمة بالفعل","You're already in a call"));return false}
- if(s.accepting)return false;
- if((cc!=null&&String(cc)!==s.code)||!/^\d{4}$/.test(s.code)){toast(chT("كود المكالمة غير صحيح","Invalid call code"),"bad");return false}
- function dead(){
+ if(s.accepting)return false;if((cc!=null&&String(cc)!==s.code)||!/^[0-9]{4}$/.test(s.code)){toast(chT("كود المكالمة غير صحيح","Invalid call code"),"bad");return false}
+ async function dead(){
   if(ntm()-s.callTimestamp>=CH_CALL_TIMEOUT){chCallEnd("expired");toast(chT("انتهت مهلة المكالمة","The call has expired"));return true}
-  if(!FQ.u||frRel(s.friendId)!=="ok"||chMuted(s.friendId)){chCallEnd("ended");toast(chT("المكالمة لم تعد متاحة","This call is no longer available"));return true}
+  if(s.grp){try{var E=await vEnv(),d=await E.F.getDoc(E.F.doc(E.db,"grp",s.groupId)),g=d.exists()?d.data():null,v=g&&g.vcall;if(!g||!Array.isArray(g.m)||g.m.indexOf(FQ.u)<0||!v||v.id!==s.callId||v.by!==s.hostUid){chCallEnd("ended");return true}s.group=Object.assign({},g,{id:s.groupId})}catch(e){toast(chT("تعذّر التحقق من مكالمة الكروب","Couldn't verify the group call"),"bad");return true}}
+  else if(!FQ.u||frRel(s.friendId)!=="ok"||chMuted(s.friendId)){chCallEnd("ended");toast(chT("المكالمة لم تعد متاحة","This call is no longer available"));return true}
   return false
  }
- if(dead())return false;
- /* A room owns the live game and PeerJS voice state. Never reset it from a call banner. */
+ if(await dead())return false;
  if(chCallRoom()){toast(chT("اترك اللعبة الحالية أولاً للرد بدون فقدان تقدمك","Leave the current game first to answer without losing your progress"));return false}
- var mic=window.JMIC;
- if(typeof enter!=="function"||!mic||typeof mic.on!=="function"||typeof mic.toggle!=="function"){toast(chT("المايك غير متاح","Microphone unavailable"),"bad");return false}
+ var mic=window.JMIC;if(!mic||typeof mic.on!=="function"||typeof mic.toggle!=="function"){toast(chT("المايك غير متاح","Microphone unavailable"),"bad");return false}
  s.accepting=1;chCallAlertStop(s);chCallIncomingDraw(s);
- if(!mic.on()){
-  s.restoreMic=1;
-  try{await mic.toggle()}catch(e){}
-  if(CH_CALL!==s||s.status!=="pending")return false;
-  if(!mic.on()){s.restoreMic=0;s.accepting=0;chCallIncomingDraw(s);toast(chT("اسمح بالوصول للمايك للرد على المكالمة","Allow microphone access to answer the call"),"bad");return false}
-  if(dead())return false
- }
- if(CH_CALL!==s||s.status!=="pending")return false;
- if(chCallRoom()){s.accepting=0;chCallIncomingDraw(s);toast(chT("أنت داخل غرفة، اطلع منها أول","Leave your current room first"));return false}
- s.status="joining";clearTimeout(s.timers.timeout);
- s.timers.timeout=setTimeout(function(){
-  if(CH_CALL===s&&s.status==="joining"){chCallEnd("failed");toast(chT("تعذّر الانضمام للمكالمة","Couldn't join the call"),"bad")}
- },CH_CALL_JOIN_TIMEOUT);
+ if(!mic.on()){s.restoreMic=1;try{await mic.toggle()}catch(e){}if(CH_CALL!==s||s.status!=="pending")return false;if(!mic.on()){s.restoreMic=0;s.accepting=0;chCallIncomingDraw(s);toast(chT("اسمح بالوصول للمايك للرد على المكالمة","Allow microphone access to answer the call"),"bad");return false}if(await dead())return false}
+ if(CH_CALL!==s||s.status!=="pending")return false;if(chCallRoom()){s.accepting=0;chCallIncomingDraw(s);toast(chT("أنت داخل غرفة، اطلع منها أول","Leave your current room first"));return false}
+ s.status="joining";clearTimeout(s.timers.timeout);s.timers.timeout=setTimeout(function(){if(CH_CALL===s&&s.status==="joining"){chCallEnd("failed");toast(chT("تعذّر الانضمام للمكالمة","Couldn't join the call"),"bad")}},CH_CALL_JOIN_TIMEOUT);
  try{chClose()}catch(e){}try{frClose()}catch(e){}chCallBlockWatchStop();if(CH_CALL_NAV_STATE==="ringing")chCallNavSet("");chCallUI(s);
  try{
-  s.entered=1;await enter(s.code,0);if(CH_CALL!==s)return false;
-  var r=null,cur="",host=true;
-  try{r=typeof room!=="undefined"&&room}catch(e){}try{cur=String(code||"")}catch(e){}try{host=typeof isHost==="undefined"||!!isHost}catch(e){}
-  if(!r||cur!==s.code||host)throw new Error("Call room join failed");
-  /* enter() finishing is not a connection yet: chCallPollIn marks the call active from verified room presence. */
-  s.room=r;try{if(typeof r.presence==="function")r.presence({callUid:FQ.u})}catch(e){}if(window.__jVoiceTick)window.__jVoiceTick();chCallDraw(s);chCallWatch(s);return true
- }catch(e){
-  if(CH_CALL!==s)return false;console.warn("[ZAR call]",e);
-  chCallEnd("failed");toast(chT("تعذّر الانضمام للمكالمة","Couldn't join the call"),"bad");return false
- }
+  var j=await chCallDirectRoom(false,s.grp?Math.max(2,Math.min(20,(s.group&&s.group.m||[]).length||2)):2,s.code);if(CH_CALL!==s)return false;
+  s.entered=1;s.room=j.room;s.code=j.code;if(window.__jVoiceTick)window.__jVoiceTick();chCallDraw(s);chCallWatch(s);return true
+ }catch(e){if(CH_CALL!==s)return false;console.warn("[ZAR call join]",e);chCallEnd("failed");toast(chT("تعذّر الانضمام للمكالمة","Couldn't join the call"),"bad");return false}
 }
 function chCallDbg(e){try{var a=[];if(e)a.push(e.message||e.code||String(e));var w=window.__enterErr;if(w)a.push("room: "+(w.message||w.code||String(w)));window.__enterErr=null;return a.length?" ["+a.join(" | ").slice(0,160)+"]":""}catch(x){return""}}
 async function chCallStart(){
  if(CH_CALL){if(CH_CALL.minimized&&CH&&CH_CALL.friendId===CH.u&&!!CH_CALL.grp===!!CH.grp){chCallRestore(CH_CALL);return}toast(chT("أنت داخل مكالمة بالفعل","You're already in a call"));return}
- var c=CH;if(!c){return}
- window.__enterErr=null;
- if(c.grp){
-  if(chCallRoom()){toast(chT("أنت داخل غرفة، اطلع منها أول","Leave your current room first"));return}
-  var gmic=window.JMIC;if(!gmic||typeof gmic.on!=="function"||typeof gmic.toggle!=="function"){toast(chT("المايك غير متاح","Microphone unavailable"),"bad");return}
-  var gr=0;if(!gmic.on()){gr=1;try{await gmic.toggle()}catch(e){}if(!gmic.on()){toast(chT("اسمح بالوصول للمايك لبدء المكالمة","Allow microphone access to start the call"),"bad");return}}
-  if(CH_CALL||chCallRoom()||CH!==c)return;
-  var gMembers=(c.grp.m||[]).slice(),gNames=c.grp.n||{};
-  if(FQ.u&&gMembers.indexOf(FQ.u)===-1)gMembers.unshift(FQ.u);
-  var gParts=gMembers.map(function(uid){return{uid:uid,name:uid===FQ.u?chT("أنت","You"):(gNames[uid]||"لاعب"),peer:"",self:uid===FQ.u,active:uid===FQ.u}});
-  var gMax=Math.max(2,Math.min(15,gMembers.length||2));
-  var gs={id:"zar-gcall-"+rid()+"-"+Math.random().toString(36).slice(2,8),role:"caller",grp:true,groupId:c.grp.id,friendId:c.u,friendName:c.n,participants:gParts,code:"",messageId:"",status:"creating",createdAt:Date.now(),callingAt:0,startedAt:0,timers:{timeout:0,monitor:0,duration:0},listeners:{pagehide:null},room:null,chat:c,el:null,ending:0,voice:false};
-  CH_CALL=gs;gs.owner=FQ.u;gs.restoreMic=gr;gs.listeners.pagehide=function(e){if(!e.persisted&&CH_CALL===gs)chCallEnd("ended")};window.addEventListener("pagehide",gs.listeners.pagehide);
-  try{chClose()}catch(e){}try{frClose()}catch(e){}chCallUI(gs);gs.timers.timeout=setTimeout(function(){if(CH_CALL===gs&&gs.status==="creating")chCallEnd("failed")},CH_CALL_JOIN_TIMEOUT);
-  try{
-   if(typeof enter!=="function")throw new Error("Room API unavailable");
-   await enter("",gMax);if(CH_CALL!==gs)return;
-   var rr=chCallRoom(),gcc="";try{gcc=String(code||"")}catch(e){}
-   if(!rr||!/^\d{4}$/.test(gcc))throw new Error("Group room creation failed");
-   gs.room=rr;gs.code=gcc;gs.status="active";gs.voice=true;try{if(typeof rr.presence==="function")rr.presence({callUid:FQ.u})}catch(e){}clearTimeout(gs.timers.timeout);gs.timers.timeout=0;gs.startedAt=Date.now();if(window.__jVoiceTick)window.__jVoiceTick();chCallDraw(gs);chCallWatch(gs);
-  }catch(e){if(CH_CALL!==gs)return;console.warn("[ZAR group call]",e);chCallEnd("error");toast(chT("تعذّر بدء مكالمة الكروب، حاول مرة ثانية","Couldn't start group call, try again")+chCallDbg(e),"bad")}
-  return
- }
- if(!FQ.u||frRel(c.u)!=="ok"){toast(chT("الاتصال متاح بين الأصدقاء فقط","Calls are available between friends only"));return}
+ var c=CH;if(!c||!FQ.u)return;window.__enterErr=null;
  if(chCallRoom()){toast(chT("أنت داخل غرفة، اطلع منها أول","Leave your current room first"));return}
  var mic=window.JMIC;if(!mic||typeof mic.on!=="function"||typeof mic.toggle!=="function"){toast(chT("المايك غير متاح","Microphone unavailable"),"bad");return}
  var restoreMic=0;if(!mic.on()){restoreMic=1;try{await mic.toggle()}catch(e){}if(!mic.on()){toast(chT("اسمح بالوصول للمايك لبدء المكالمة","Allow microphone access to start the call"),"bad");return}}
- if(CH_CALL||chCallRoom()||CH!==c||frRel(c.u)!=="ok")return;
- var s={id:"zar-call-"+rid()+"-"+Math.random().toString(36).slice(2,8),role:"caller",friendId:c.u,friendName:c.n,code:"",messageId:"",status:"creating",createdAt:Date.now(),callingAt:0,startedAt:0,timers:{timeout:0,monitor:0,duration:0},listeners:{pagehide:null},room:null,chat:c,el:null,ending:0};
+ if(CH_CALL||chCallRoom()||CH!==c)return;
+ if(c.grp){
+  var g=(FQ.grp&&FQ.grp[c.grp.id])||c.grp;if(!g||!Array.isArray(g.m)||g.m.indexOf(FQ.u)<0){toast(chT("أنت لست عضواً في هذا الكروب","You are no longer a member of this group"),"bad");return}
+  var members=g.m.slice(),names=g.n||{},max=Math.max(2,Math.min(20,members.length));
+  var parts=members.map(function(uid){return{uid:uid,name:uid===FQ.u?chT("أنت","You"):String(names[uid]||"لاعب"),peer:"",self:uid===FQ.u,active:uid===FQ.u}});
+  var gs={id:"zar-gcall-"+rid()+"-"+Math.random().toString(36).slice(2,8),callId:"",role:"caller",grp:true,groupId:g.id,group:g,friendId:"g:"+g.id,friendName:gpName(g),participants:parts,code:"",messageId:"",status:"creating",createdAt:Date.now(),callingAt:0,startedAt:0,timers:{timeout:0,monitor:0,duration:0},listeners:{pagehide:null},room:null,chat:{u:"g:"+g.id,n:gpName(g),grp:g,col:"grp",id:g.id},el:null,ending:0,voice:false};
+  gs.callId=gs.id;CH_CALL=gs;gs.owner=FQ.u;gs.restoreMic=restoreMic;gs.listeners.pagehide=function(e){if(!e.persisted&&CH_CALL===gs)chCallEnd("ended")};window.addEventListener("pagehide",gs.listeners.pagehide);
+  try{chClose()}catch(e){}try{frClose()}catch(e){}chCallUI(gs);gs.timers.timeout=setTimeout(function(){if(CH_CALL===gs&&gs.status==="creating")chCallEnd("failed")},CH_CALL_JOIN_TIMEOUT);
+  try{
+   var j=await chCallDirectRoom(true,max);if(CH_CALL!==gs)return;gs.room=j.room;gs.code=j.code;
+   var E=await vEnv();await soWait(E);var doc=E.F.doc(E.db,"grp",gs.groupId),snap=await E.F.getDoc(doc);if(!snap.exists())throw new Error("Group no longer exists");
+   var gd=snap.data(),old=gd.vcall,now=ntm();if(!Array.isArray(gd.m)||gd.m.indexOf(E.uid)<0)throw new Error("Group membership changed");
+   if(old&&typeof old==="object"&&typeof old.t==="number"&&now-old.t<60000)throw new Error("A group call is already active");
+   var call={id:gs.callId,code:gs.code,by:E.uid,n:String(me()||"لاعب").slice(0,24),t:now};
+   await vTmo(E.F.updateDoc(doc,{vcall:call}),15000);gs.groupPublished=1;gs.env=E;gs.group=Object.assign({},gd,{id:gs.groupId,vcall:call});FQ.grp[gs.groupId]=Object.assign({},FQ.grp[gs.groupId]||gd,{id:gs.groupId,vcall:call});if(CH_CALL!==gs){E.F.updateDoc(doc,{vcall:null}).catch(function(e){console.warn("[ZAR group call late clear]",e)});return}gs.status="calling";gs.callingAt=Date.now();gs.signalTimestamp=now;
+   clearTimeout(gs.timers.timeout);gs.timers.timeout=setTimeout(function(){if(CH_CALL===gs&&!gs.startedAt)chCallEnd("timeout")},CH_CALL_TIMEOUT);
+   if(window.__jVoiceTick)window.__jVoiceTick();chCallDraw(gs);chCallWatch(gs)
+  }catch(e){if(CH_CALL!==gs)return;console.warn("[ZAR group call]",e);chCallEnd("error");toast(chT("تعذّر بدء مكالمة الكروب، حاول مرة ثانية","Couldn't start group call, try again")+chCallDbg(e),"bad")}
+  return
+ }
+ if(frRel(c.u)!=="ok"||chMuted(c.u)){toast(chT("الاتصال متاح بين الأصدقاء فقط","Calls are available between friends only"));return}
+ var s={id:"zar-call-"+rid()+"-"+Math.random().toString(36).slice(2,8),role:"caller",friendId:c.u,friendName:c.n,hostUid:FQ.u,code:"",messageId:"",status:"creating",createdAt:Date.now(),callingAt:0,startedAt:0,timers:{timeout:0,monitor:0,duration:0},listeners:{pagehide:null},room:null,chat:{u:c.u,n:c.n,grp:null,col:"dm",id:[FQ.u,c.u].sort().join("_")},el:null,ending:0};
  CH_CALL=s;s.owner=FQ.u;s.restoreMic=restoreMic;s.listeners.pagehide=function(e){if(!e.persisted&&CH_CALL===s)chCallEnd("ended")};
  s.timers.timeout=setTimeout(function(){if(CH_CALL===s&&s.status==="creating")chCallEnd("failed")},CH_CALL_JOIN_TIMEOUT);window.addEventListener("pagehide",s.listeners.pagehide);
  try{chClose()}catch(e){}try{frClose()}catch(e){}chCallUI(s);
  try{
-  if(typeof enter!=="function")throw new Error("Room API unavailable");
-  await enter("",2);if(CH_CALL!==s)return;
-  var r=chCallRoom(),cc="";try{cc=String(code||"")}catch(e){}
-  if(!r||!/^\d{4}$/.test(cc))throw new Error("Private room creation failed");
-  var host=false;try{host=typeof isHost!=="undefined"&&!!isHost}catch(e){}if(!host)throw new Error("Caller is not room host");
-  s.room=r;s.code=cc;try{if(typeof r.presence==="function")r.presence({callUid:FQ.u})}catch(e){}clearTimeout(s.timers.timeout);s.timers.timeout=0;
-  if(window.__jVoiceTick)window.__jVoiceTick();
-  s.status="calling";s.callingAt=Date.now();s.signalTimestamp=ntm();chCallDraw(s);chCallWatch(s);
-  var ref=await chCallSignal(c,cc);
-  s.messageId=String(ref&&ref.id||"");if(!s.messageId)throw new Error("Missing call message ID");
-  if(CH_CALL!==s||s.ending){chCallFinishMessage(s);return}
-  chCallMessagesWatch(s)
+  var j=await chCallDirectRoom(true,2);if(CH_CALL!==s)return;s.room=j.room;s.code=j.code;clearTimeout(s.timers.timeout);s.timers.timeout=0;
+  if(window.__jVoiceTick)window.__jVoiceTick();s.status="calling";s.callingAt=Date.now();s.signalTimestamp=ntm();chCallDraw(s);chCallWatch(s);
+  var ref=await chCallSignal({u:s.friendId},s.code);s.messageId=String(ref&&ref.id||"");if(!s.messageId)throw new Error("Missing call message ID");
+  if(CH_CALL!==s||s.ending){chCallFinishMessage(s);return}chCallMessagesWatch(s)
  }catch(e){if(CH_CALL!==s)return;console.warn("[ZAR call]",e);chCallEnd("error");toast(chT("تعذّر بدء المكالمة، حاول مرة ثانية","Couldn't start the call, try again")+chCallDbg(e),"bad")}
 }
 /* ===== Task 5: friend profile page (DM only). cache = CH.pfC (memory only, dies with the chat) ===== */
