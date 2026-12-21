@@ -14172,8 +14172,11 @@ function chCallInfo(m){var x,r;if(!m||m.k||typeof m.x!=="string")return null;x=m
  if(r=/^zar-calld:(\d{4})$/.exec(x))return{k:"declined",code:r[1],dur:""};
  if(r=/^zar-call-end:(\d{4}):(?:(missed|declined)|ended:(\d{2,}:[0-5]\d))$/.exec(x))return{k:r[2]||"ended",code:r[1],dur:r[3]||""};
  return null}
-function chCallDedupe(a){var d={};a.forEach(function(m){var i=!m.k&&chCallInfo(m);if(i&&i.k==="declined"&&/^zar-call-end:/.test(m.x)){(d[i.code]||(d[i.code]=[])).push(m.t||0)}});
- return Object.keys(d).length?a.filter(function(m){if(!(!m.k&&typeof m.x==="string"&&/^zar-calld:\d{4}$/.test(m.x)))return true;var ts=d[m.x.slice(10)];return!ts||!ts.some(function(et){return Math.abs((m.t||0)-et)<=60000})}):a}
+function chCallDedupe(a){var d={},e={};a.forEach(function(m){var i=!m.k&&chCallInfo(m);if(i&&/^zar-call-end:/.test(m.x)){(e[i.code]||(e[i.code]=[])).push(m.t||0);if(i.k==="declined")(d[i.code]||(d[i.code]=[])).push(m.t||0)}});
+ return Object.keys(e).length?a.filter(function(m){if(m.k||typeof m.x!=="string")return true;
+  if(/^zar-calld:\d{4}$/.test(m.x)){var td=d[m.x.slice(10)];return!td||!td.some(function(et){return Math.abs((m.t||0)-et)<=60000})}
+  if(/^zar-call:\d{4}$/.test(m.x)){var te=e[m.x.slice(9)];return!te||!te.some(function(et){return et>=(m.t||0)-5000&&et-(m.t||0)<=3600000})}
+  return true}):a}
 function chCallLabel(i){return i.k==="missed"?chT("مكالمة فائتة","Missed call"):i.k==="declined"?chT("مكالمة مرفوضة","Declined"):i.k==="ended"?chT("انتهت المكالمة","Ended"):chT("يتصل بك الآن","Calling you")}
 function chCallSnip(i){return"📞 "+chCallLabel(i)+(i.dur?" · "+i.dur:"")}
 function chIsCall(m){return!!CH&&!!chCallInfo(m)}
@@ -15146,7 +15149,9 @@ function chCallMessage(u,m,id){
  var s=CH_CALL;if(!s||s.ending||s.friendId!==u||!m)return;
  if(s.role==="caller"){chCallDeclined(u,m);return}
  var x=/^zar-call-end:(\d{4}):(missed|declined|ended:\d{2,}:[0-5]\d)$/.exec(String(m.x||""));
- if(x&&m.f===u&&x[1]===s.code&&(typeof m.t!=="number"||(isFinite(m.t)&&m.t>=s.callTimestamp-CH_CALL_SKEW)))chCallEnd("remote")
+ if(!x||m.f!==u||x[1]!==s.code)return;
+ var mt=m.t,ct=s.callTimestamp||0;
+ if(id===s.messageId||(typeof mt==="number"&&isFinite(mt)&&mt>=ct&&mt<=ntm()+CH_CALL_SKEW&&mt-ct<=3600000))chCallEnd("remote")
 }
 function chCallMessagesWatch(s){
  if(FQ.demo||s.dmOff||s.dmWatching||s.ending||CH_CALL!==s)return;s.dmWatching=1;
@@ -15154,8 +15159,8 @@ function chCallMessagesWatch(s){
   if(CH_CALL!==s||s.ending)return;
   if(E.uid!==FQ.u||(s.owner&&s.owner!==E.uid))throw new Error("Call account changed");
   s.owner=E.uid;s.env=E;var F=E.F,cid=[E.uid,s.friendId].sort().join("_");
-  var qSince=s.role==="callee"?s.callTimestamp:s.signalTimestamp;
-  var q=F.query(F.collection(E.db,"dm",cid,"m"),F.where("t",">=",qSince),F.orderBy("t"),F.limitToLast(50));
+  var sinceT=Math.max(0,s.role==="callee"?(s.callTimestamp||ntm()):((s.signalTimestamp||ntm())-5000));
+  var q=F.query(F.collection(E.db,"dm",cid,"m"),F.where("t",">=",sinceT),F.orderBy("t"),F.limitToLast(50));
   s.dmOff=F.onSnapshot(q,function(snap){
    if(CH_CALL!==s||s.ending||E.uid!==FQ.u||snap.metadata&&snap.metadata.fromCache)return;
    function take(d){if(d.metadata&&d.metadata.hasPendingWrites)return;chCallMessage(s.friendId,d.data(),String(d.id))}
@@ -15163,12 +15168,11 @@ function chCallMessagesWatch(s){
   },function(e){if(CH_CALL!==s)return;console.warn("[ZAR call signaling]",e);chCallEnd("failed")});
  })}).catch(function(e){if(CH_CALL!==s)return;console.warn("[ZAR call signaling]",e);chCallEnd("failed")})
 }
-/* Freeze the final text at cleanup, then update only the verified caller-owned
-   original document. Late send completions cannot touch a subsequent call. */
+/* Freeze the final text at cleanup, then append a new immutable call-end
+   message owned by the caller. Late send completions cannot touch a subsequent call. */
 function chCallFinishMessage(s){
  if(s.role!=="caller"||!s.finalX||s.finalWriting||s.finalWritten)return;
- if(!s.messageId&&!s.signalDone)return;
- if(FQ.demo){s.finalWritten=1;chDemoSet(s.chat||{u:s.friendId},(chDemo[s.friendId]||[]).concat({id:rid(),f:FQ.u,x:s.finalX,t:ntm()}));return}
+ if(FQ.demo){s.finalWritten=1;var dm={id:rid(),f:FQ.u,x:s.finalX,t:ntm()};chDemoSet(s.chat||{u:s.friendId},(chDemo[s.friendId]||[]).concat(dm));return}
  s.finalWriting=1;
  chEnv(s.env?{E:s.env}:s.chat||{}).then(function(E){
   if(E.uid!==s.owner||FQ.u!==s.owner)throw new Error("Call account changed");
@@ -15511,7 +15515,7 @@ function chCallEnd(reason){
 function chCallEnd0(reason){
  var s=CH_CALL;if(!s){var x=document.getElementById("jfcall");if(x)x.remove();document.body.classList.remove("jf-private-call","jf-incoming-open");return}
  if(s.ending)return;s.ending=1;
- if(s.role==="caller"&&!s.grp&&/^\d{4}$/.test(s.code)){var seconds=s.startedAt?Math.max(0,Math.floor((Date.now()-s.startedAt)/1000)):0;s.finalX="zar-call-end:"+s.code+":"+(s.startedAt?"ended:"+("0"+Math.floor(seconds/60)).slice(-Math.max(2,String(Math.floor(seconds/60)).length))+":"+("0"+seconds%60).slice(-2):reason==="declined"?"declined":"missed")}
+ if(s.role==="caller"&&!s.grp){var seconds=s.startedAt?Math.max(0,Math.floor((Date.now()-s.startedAt)/1000)):0;s.finalX="zar-call-end:"+s.code+":"+(s.startedAt?"ended:"+("0"+Math.floor(seconds/60)).slice(-Math.max(2,String(Math.floor(seconds/60)).length))+":"+("0"+seconds%60).slice(-2):reason==="declined"?"declined":"missed")}
  s.status=reason||"ended";chCallMicStop(s);if(s.timers.mic){clearTimeout(s.timers.mic);s.timers.mic=0}s.micBusy=0;
  if(s.dmOff){s.dmOff();s.dmOff=null}clearTimeout(s.timers.timeout);clearInterval(s.timers.monitor);clearInterval(s.timers.duration);s.timers.timeout=s.timers.monitor=s.timers.duration=0;
  if(s.listeners.pagehide)window.removeEventListener("pagehide",s.listeners.pagehide);s.listeners.pagehide=null;chCallBlockWatchStop();
@@ -15596,7 +15600,7 @@ async function chCallStart(){
  try{
   var j=await chCallDirectRoom(true,2);if(CH_CALL!==s)return;s.room=j.room;s.code=j.code;clearTimeout(s.timers.timeout);s.timers.timeout=0;
   if(window.__jVoiceTick)window.__jVoiceTick();s.status="calling";s.callingAt=Date.now();s.signalTimestamp=ntm();chCallDraw(s);chCallWatch(s);
-  var ref=await chCallSignal({u:s.friendId},s.code);s.signalDone=1;s.messageId=String(ref&&ref.id||"");if(!s.messageId)throw new Error("Missing call message ID");
+  var ref=await chCallSignal({u:s.friendId},s.code);s.messageId=String(ref&&ref.id||"");if(!s.messageId)throw new Error("Missing call message ID");
   if(CH_CALL!==s||s.ending){chCallFinishMessage(s);return}chCallMessagesWatch(s)
  }catch(e){if(CH_CALL!==s)return;console.warn("[ZAR call]",e);chCallEnd("error");toast(chT("تعذّر بدء المكالمة، حاول مرة ثانية","Couldn't start the call, try again")+chCallDbg(e),"bad")}
 }
