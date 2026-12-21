@@ -13031,13 +13031,9 @@ html body #jfcall .jf-call-back::before,html body #jfcall .jf-call-back::after{c
 html body #jfcall .jf-call-back:active{opacity:.52}
 html body #jfcall .jf-call-back:focus-visible{outline:2px solid rgba(255,255,255,.75);outline-offset:2px}
 html body #jfcall .jf-call-back svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:block}
-html body #jfcall-bubble{position:fixed;left:0;top:0;right:auto;bottom:auto;z-index:calc(var(--z-toast,5000) + 20);width:58px;height:58px;margin:0;padding:0;border-radius:50%;overflow:hidden;background:#111216;border:2px solid rgba(255,255,255,.16);box-shadow:0 6px 18px rgba(0,0,0,.58);box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;-webkit-tap-highlight-color:transparent;display:grid;place-items:center;will-change:transform;transform:translate3d(0,0,0);transition:border-color .15s,box-shadow .15s}
-html body #jfcall-bubble.drag{cursor:grabbing;box-shadow:0 12px 26px rgba(0,0,0,.68);transition:border-color .15s,box-shadow .12s}
-html body #jfcall-bubble.snap{transition:border-color .15s,box-shadow .15s}
-html body #jfcall-bub-close{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);z-index:calc(var(--z-toast,5000) + 19);width:62px;height:62px;margin-left:-31px;border-radius:50%;background:rgba(16,17,22,.66);border:1.5px solid rgba(255,255,255,.76);color:#ffffff;display:grid;place-items:center;pointer-events:none;opacity:0;transform:translate3d(0,22px,0) scale(.82);box-sizing:border-box;box-shadow:0 6px 20px rgba(0,0,0,.45);transition:opacity .16s ease,transform .2s cubic-bezier(.22,1,.36,1),background-color .14s ease,border-color .14s ease}
-html body #jfcall-bub-close.show{opacity:1;transform:translate3d(0,0,0) scale(1)}
-html body #jfcall-bub-close.hot{transform:translate3d(0,-4px,0) scale(1.16);background:rgba(218,55,60,.86);border-color:#ff7b7f}
-html body #jfcall-bub-close svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;display:block}
+html body #jfcall-bubble{position:fixed;z-index:calc(var(--z-toast,5000) + 20);width:58px;height:58px;margin:0;padding:0;border-radius:50%;overflow:hidden;background:#111216;border:2px solid rgba(255,255,255,.16);box-shadow:0 6px 18px rgba(0,0,0,.58);box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;-webkit-tap-highlight-color:transparent;display:grid;place-items:center;transition:border-color .15s,box-shadow .15s}
+html body #jfcall-bubble.drag{cursor:grabbing;transition:none}
+html body #jfcall-bubble.snap{transition:left .22s cubic-bezier(.22,1,.36,1),top .18s ease,border-color .15s,box-shadow .15s}
 html body #jfcall-bubble.talk{border-color:#23a55a;box-shadow:0 0 0 2px rgba(35,165,90,.45),0 6px 18px rgba(0,0,0,.58)}
 html body #jfcall-bubble .jf-cb-av{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;pointer-events:none;transition:filter .18s ease}
 html body #jfcall-bubble .jf-cb-av .jf-cha{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;background:transparent;font-size:22px;font-weight:700;color:#fff}
@@ -15150,7 +15146,7 @@ function chCallMessage(u,m,id){
  var s=CH_CALL;if(!s||s.ending||s.friendId!==u||!m)return;
  if(s.role==="caller"){chCallDeclined(u,m);return}
  var x=/^zar-call-end:(\d{4}):(missed|declined|ended:\d{2,}:[0-5]\d)$/.exec(String(m.x||""));
- if(x&&m.f===u&&id===s.messageId&&x[1]===s.code)chCallEnd("remote")
+ if(x&&m.f===u&&x[1]===s.code&&(typeof m.t!=="number"||(isFinite(m.t)&&m.t>=s.callTimestamp-CH_CALL_SKEW)))chCallEnd("remote")
 }
 function chCallMessagesWatch(s){
  if(FQ.demo||s.dmOff||s.dmWatching||s.ending||CH_CALL!==s)return;s.dmWatching=1;
@@ -15158,12 +15154,12 @@ function chCallMessagesWatch(s){
   if(CH_CALL!==s||s.ending)return;
   if(E.uid!==FQ.u||(s.owner&&s.owner!==E.uid))throw new Error("Call account changed");
   s.owner=E.uid;s.env=E;var F=E.F,cid=[E.uid,s.friendId].sort().join("_");
-  var q=s.role==="callee"?F.doc(E.db,"dm",cid,"m",s.messageId):F.query(F.collection(E.db,"dm",cid,"m"),F.where("t",">=",s.signalTimestamp),F.orderBy("t"),F.limitToLast(50));
+  var qSince=s.role==="callee"?s.callTimestamp:s.signalTimestamp;
+  var q=F.query(F.collection(E.db,"dm",cid,"m"),F.where("t",">=",qSince),F.orderBy("t"),F.limitToLast(50));
   s.dmOff=F.onSnapshot(q,function(snap){
    if(CH_CALL!==s||s.ending||E.uid!==FQ.u||snap.metadata&&snap.metadata.fromCache)return;
    function take(d){if(d.metadata&&d.metadata.hasPendingWrites)return;chCallMessage(s.friendId,d.data(),String(d.id))}
-   if(s.role==="callee"){if(snap.exists())take(snap);else chCallEnd("remote")}
-   else snap.forEach(take)
+   snap.forEach(take)
   },function(e){if(CH_CALL!==s)return;console.warn("[ZAR call signaling]",e);chCallEnd("failed")});
  })}).catch(function(e){if(CH_CALL!==s)return;console.warn("[ZAR call signaling]",e);chCallEnd("failed")})
 }
@@ -15171,6 +15167,8 @@ function chCallMessagesWatch(s){
    original document. Late send completions cannot touch a subsequent call. */
 function chCallFinishMessage(s){
  if(s.role!=="caller"||!s.finalX||s.finalWriting||s.finalWritten)return;
+ if(!s.messageId&&!s.signalDone)return;
+ if(FQ.demo){s.finalWritten=1;chDemoSet(s.chat||{u:s.friendId},(chDemo[s.friendId]||[]).concat({id:rid(),f:FQ.u,x:s.finalX,t:ntm()}));return}
  s.finalWriting=1;
  chEnv(s.env?{E:s.env}:s.chat||{}).then(function(E){
   if(E.uid!==s.owner||FQ.u!==s.owner)throw new Error("Call account changed");
@@ -15211,7 +15209,7 @@ function chCallSide(s,e){
  if(db){db.disabled=!chCallHpReady(s);db.classList.toggle("on",!dd);db.classList.toggle("off",dd);db.setAttribute("aria-pressed",dd?"true":"false");db.setAttribute("aria-label",dd?chT("تشغيل السماعة","Turn on headphones"):chT("إغلاق السماعة","Mute headphones"));}
  chCallTalk(s)
 }
-var CH_CALL_BPOS=null,CH_CALL_POP=null,CH_CALL_POP_BG=null,CH_CALL_BUB=null,CH_CALL_BRESIZE=null,CH_CALL_BRAF=0,CH_CALL_BCLOSE=null;
+var CH_CALL_BPOS=null,CH_CALL_POP=null,CH_CALL_POP_BG=null,CH_CALL_BUB=null,CH_CALL_BRESIZE=null;
 function chCallMyName(){try{return localStorage.getItem("fg_name")||""}catch(x){return""}}
 function chCallSpkState(s){
  var mic=document.getElementById("vcb"),live=!!(s&&!s.ending&&CH_CALL===s);
@@ -15220,70 +15218,19 @@ function chCallSpkState(s){
   me:!!(live&&mic&&mic.classList.contains("talk"))
  }
 }
-function chCallBubbleStopAnim(){
- if(CH_CALL_BRAF){cancelAnimationFrame(CH_CALL_BRAF);CH_CALL_BRAF=0}
-}
 function chCallBubbleClamp(x,y){
- var bw=58,pad=8,topMin=12,botPad=12;
- var mw=Math.max(pad,window.innerWidth-bw-pad),mh=Math.max(topMin,window.innerHeight-bw-botPad);
- return{x:Math.min(mw,Math.max(pad,x)),y:Math.min(mh,Math.max(topMin,y))}
+ var bw=58,pad=8,mw=Math.max(pad,window.innerWidth-bw-pad),mh=Math.max(pad,window.innerHeight-bw-pad);
+ return{x:Math.min(mw,Math.max(pad,x)),y:Math.min(mh,Math.max(pad,y))}
 }
-function chCallBubbleSnapPos(x,y,vx){
+function chCallBubbleSnapPos(x,y){
  var bw=58,pad=10,p=chCallBubbleClamp(x,y);
- var cx=p.x+bw/2,goLeft=Math.abs(vx||0)>260?(vx<0):(cx<window.innerWidth/2);
- var snapX=goLeft?pad:Math.max(pad,window.innerWidth-bw-pad);
+ var cx=p.x+bw/2,snapX=cx<window.innerWidth/2?pad:Math.max(pad,window.innerWidth-bw-pad);
  return{x:snapX,y:p.y}
 }
-function chCallBubbleApply(el,x,y,sc){
- var t="translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,0)";
- if(sc&&Math.abs(sc-1)>0.002)t+=" scale("+sc.toFixed(3)+")";
- el.style.transform=t;
-}
 function chCallBubblePlace(el,pos,snap){
- chCallBubbleStopAnim();
- var p=snap?chCallBubbleSnapPos(pos.x,pos.y,0):chCallBubbleClamp(pos.x,pos.y);CH_CALL_BPOS=p;
- el.style.left="0px";el.style.top="0px";el.style.right="auto";el.style.bottom="auto";
- chCallBubbleApply(el,p.x,p.y,1)
-}
-function chCallBubbleSpring(el,fromPos,vel,targetPos){
- chCallBubbleStopAnim();
- var x=fromPos.x,y=fromPos.y,vx=vel.x||0,vy=vel.y||0;
- var tx=targetPos.x,ty=targetPos.y;
- var lastT=performance.now(),kx=300,dx=25,ky=220,dy=24;
- CH_CALL_BPOS={x:tx,y:ty};
- function step(now){
-  if(CH_CALL_BUB!==el){CH_CALL_BRAF=0;return}
-  var dt=Math.min(0.032,Math.max(0.001,(now-lastT)/1000));lastT=now;
-  var ax=(tx-x)*kx-vx*dx;
-  var ay=(ty-y)*ky-vy*dy;
-  vx+=ax*dt;vy+=ay*dt;
-  x+=vx*dt;y+=vy*dt;
-  var dist=Math.hypot(tx-x,ty-y),spd=Math.hypot(vx,vy);
-  if(dist<0.4&&spd<8){
-   CH_CALL_BRAF=0;
-   CH_CALL_BPOS={x:tx,y:ty};
-   el.classList.remove("snap");
-   chCallBubbleApply(el,tx,ty,1);
-   return;
-  }
-  CH_CALL_BPOS={x:x,y:y};
-  chCallBubbleApply(el,x,y,1);
-  CH_CALL_BRAF=requestAnimationFrame(step);
- }
- el.classList.add("snap");
- CH_CALL_BRAF=requestAnimationFrame(step);
-}
-function chCallBubbleCloseEl(){
- if(CH_CALL_BCLOSE&&CH_CALL_BCLOSE.isConnected)return CH_CALL_BCLOSE;
- var c=document.createElement("div");c.id="jfcall-bub-close";c.setAttribute("data-nt","");c.setAttribute("aria-hidden","true");
- c.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
- document.body.appendChild(c);CH_CALL_BCLOSE=c;return c;
-}
-function chCallBubbleCloseShow(show,hot){
- if(!show){if(CH_CALL_BCLOSE){CH_CALL_BCLOSE.classList.remove("show","hot")}return}
- var c=chCallBubbleCloseEl();
- c.classList.add("show");
- c.classList.toggle("hot",!!hot);
+ var p=snap?chCallBubbleSnapPos(pos.x,pos.y):chCallBubbleClamp(pos.x,pos.y);CH_CALL_BPOS=p;
+ if(snap)el.classList.add("snap");else el.classList.remove("snap");
+ el.style.left=Math.round(p.x)+"px";el.style.top=Math.round(p.y)+"px";el.style.right="auto";el.style.bottom="auto"
 }
 function chCallPopClose(){
  if(CH_CALL_POP){CH_CALL_POP.remove();CH_CALL_POP=null}
@@ -15291,9 +15238,7 @@ function chCallPopClose(){
  if(CH_CALL_BUB)CH_CALL_BUB.style.visibility=""
 }
 function chCallBubbleRemove(){
- chCallBubbleStopAnim();
  chCallPopClose();
- if(CH_CALL_BCLOSE){CH_CALL_BCLOSE.remove();CH_CALL_BCLOSE=null}
  if(CH_CALL_BUB){CH_CALL_BUB.remove();CH_CALL_BUB=null}
  if(CH_CALL_BRESIZE){window.removeEventListener("resize",CH_CALL_BRESIZE);CH_CALL_BRESIZE=null}
 }
@@ -15364,76 +15309,33 @@ function chCallBubbleCreate(s){
   var now=Date.now();if(now-lastToggleAt<220)return;
   lastToggleAt=now;chCallPopToggle(s)
  }
- function pushSample(d,x,y,t){
-  d.samples.push({x:x,y:y,t:t});
-  var cutoff=t-120;
-  while(d.samples.length>2&&d.samples[0].t<cutoff)d.samples.shift();
- }
- function calcVel(d){
-  var arr=d.samples;if(arr.length<2)return{x:0,y:0};
-  var a=arr[0],z=arr[arr.length-1],dt=(z.t-a.t)/1000;
-  if(dt<0.008)return{x:0,y:0};
-  var clampV=function(v){return Math.max(-2200,Math.min(2200,v))};
-  return{x:clampV((z.x-a.x)/dt),y:clampV((z.y-a.y)/dt)};
- }
- function getCloseCenter(){
-  var c=chCallBubbleCloseEl(),r=c.getBoundingClientRect();
-  return{x:r.left+r.width/2,y:r.top+r.height/2};
- }
  b.addEventListener("pointerdown",function(ev){
   if(ev.button>0)return;
-  chCallBubbleStopAnim();
-  var r=b.getBoundingClientRect(),now=performance.now();
-  drag={id:ev.pointerId,sx:ev.clientX,sy:ev.clientY,bx:r.left,by:r.top,x:r.left,y:r.top,moved:false,captured:false,hot:false,samples:[{x:r.left,y:r.top,t:now}]};
-  b.classList.remove("snap");
-  chCallBubbleApply(b,r.left,r.top,0.95);
+  var r=b.getBoundingClientRect();
+  drag={id:ev.pointerId,sx:ev.clientX,sy:ev.clientY,bx:r.left,by:r.top,moved:false,captured:false};
+  b.classList.remove("snap");ignoreClick=true;lastToggleAt=0;toggleNow();drag.opened=true;
  });
  b.addEventListener("pointermove",function(ev){
   if(!drag||ev.pointerId!==drag.id)return;
   var dx=ev.clientX-drag.sx,dy=ev.clientY-drag.sy;
   if(!drag.moved){
-   if(Math.hypot(dx,dy)<6)return;
-   drag.moved=true;ignoreClick=true;
+   if(Math.hypot(dx,dy)<12)return;
+   drag.moved=true;if(drag.opened){drag.opened=false;lastToggleAt=0;toggleNow()}
    b.classList.add("drag");
-   chCallBubbleCloseShow(true,false);
    try{b.setPointerCapture(ev.pointerId);drag.captured=true}catch(e){}
   }
-  var bw=58,raw=chCallBubbleClamp(drag.bx+dx,drag.by+dy);
-  var cx=raw.x+bw/2,cy=raw.y+bw/2,cc=getCloseCenter();
-  var dist=Math.hypot(cx-cc.x,cy-cc.y),hot=dist<82;
-  var px=raw.x,py=raw.y,sc=1.04;
-  if(hot){
-   var pull=0.58;
-   px=raw.x+(cc.x-bw/2-raw.x)*pull;
-   py=raw.y+(cc.y-bw/2-raw.y)*pull;
-   sc=0.92;
-  }
-  drag.hot=hot;drag.x=px;drag.y=py;
-  CH_CALL_BPOS={x:px,y:py};
-  chCallBubbleCloseShow(true,hot);
-  chCallBubbleApply(b,px,py,sc);
-  pushSample(drag,raw.x,raw.y,performance.now());
+  chCallBubblePlace(b,{x:drag.bx+dx,y:drag.by+dy},false)
  });
  function endDrag(ev){
   if(!drag||(ev&&ev.pointerId!==drag.id))return;
-  var d=drag;drag=null;
+  var wasMoved=drag.moved,wasCaptured=drag.captured,pid=drag.id;drag=null;
   b.classList.remove("drag");
-  chCallBubbleCloseShow(false,false);
-  if(d.captured)try{b.releasePointerCapture(d.id)}catch(e){}
-  if(!d.moved){
-   chCallBubbleApply(b,d.x,d.y,1);
-   if(ev&&ev.type==="pointerup"){ignoreClick=true;toggleNow()}
-   return;
+  if(wasCaptured)try{b.releasePointerCapture(pid)}catch(e){}
+  if(wasMoved){
+   lastDragAt=Date.now();
+   var r=b.getBoundingClientRect();
+   chCallBubblePlace(b,{x:r.left,y:r.top},true)
   }
-  lastDragAt=Date.now();
-  if(d.hot&&ev&&ev.type==="pointerup"){
-   chCallEnd("ended");
-   return;
-  }
-  var vel=calcVel(d);
-  var projY=chCallBubbleClamp(d.x,d.y+vel.y*0.16).y;
-  var target=chCallBubbleSnapPos(d.x,projY,vel.x);
-  chCallBubbleSpring(b,{x:d.x,y:d.y},vel,target);
  }
  b.addEventListener("pointerup",endDrag);
  b.addEventListener("pointercancel",endDrag);
@@ -15609,7 +15511,7 @@ function chCallEnd(reason){
 function chCallEnd0(reason){
  var s=CH_CALL;if(!s){var x=document.getElementById("jfcall");if(x)x.remove();document.body.classList.remove("jf-private-call","jf-incoming-open");return}
  if(s.ending)return;s.ending=1;
- if(s.role==="caller"&&!s.grp){var seconds=s.startedAt?Math.max(0,Math.floor((Date.now()-s.startedAt)/1000)):0;s.finalX="zar-call-end:"+s.code+":"+(s.startedAt?"ended:"+("0"+Math.floor(seconds/60)).slice(-Math.max(2,String(Math.floor(seconds/60)).length))+":"+("0"+seconds%60).slice(-2):reason==="declined"?"declined":"missed")}
+ if(s.role==="caller"&&!s.grp&&/^\d{4}$/.test(s.code)){var seconds=s.startedAt?Math.max(0,Math.floor((Date.now()-s.startedAt)/1000)):0;s.finalX="zar-call-end:"+s.code+":"+(s.startedAt?"ended:"+("0"+Math.floor(seconds/60)).slice(-Math.max(2,String(Math.floor(seconds/60)).length))+":"+("0"+seconds%60).slice(-2):reason==="declined"?"declined":"missed")}
  s.status=reason||"ended";chCallMicStop(s);if(s.timers.mic){clearTimeout(s.timers.mic);s.timers.mic=0}s.micBusy=0;
  if(s.dmOff){s.dmOff();s.dmOff=null}clearTimeout(s.timers.timeout);clearInterval(s.timers.monitor);clearInterval(s.timers.duration);s.timers.timeout=s.timers.monitor=s.timers.duration=0;
  if(s.listeners.pagehide)window.removeEventListener("pagehide",s.listeners.pagehide);s.listeners.pagehide=null;chCallBlockWatchStop();
@@ -15694,7 +15596,7 @@ async function chCallStart(){
  try{
   var j=await chCallDirectRoom(true,2);if(CH_CALL!==s)return;s.room=j.room;s.code=j.code;clearTimeout(s.timers.timeout);s.timers.timeout=0;
   if(window.__jVoiceTick)window.__jVoiceTick();s.status="calling";s.callingAt=Date.now();s.signalTimestamp=ntm();chCallDraw(s);chCallWatch(s);
-  var ref=await chCallSignal({u:s.friendId},s.code);s.messageId=String(ref&&ref.id||"");if(!s.messageId)throw new Error("Missing call message ID");
+  var ref=await chCallSignal({u:s.friendId},s.code);s.signalDone=1;s.messageId=String(ref&&ref.id||"");if(!s.messageId)throw new Error("Missing call message ID");
   if(CH_CALL!==s||s.ending){chCallFinishMessage(s);return}chCallMessagesWatch(s)
  }catch(e){if(CH_CALL!==s)return;console.warn("[ZAR call]",e);chCallEnd("error");toast(chT("تعذّر بدء المكالمة، حاول مرة ثانية","Couldn't start the call, try again")+chCallDbg(e),"bad")}
 }
