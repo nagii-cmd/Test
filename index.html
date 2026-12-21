@@ -15812,34 +15812,48 @@ function cmH(p){var a=p.cm||[];if(!a.length)return'<div class="jf-cn">لا تو�
   return h+'</div>'}
  function all(id){var n=0;(by[id]||[]).forEach(function(x){n+=1+all(x.id)});return n}
  return roots.map(function(c){return one(c,0)}).join("")}
-var GURE=/^[A-Za-z0-9_-]{8,128}$/,PIDRE=/^\d{8}$/,fRes={},fResB={};
+var GURE=/^[A-Za-z0-9_-]{8,128}$/,PIDRE=/^\d{8}$/;
+var F_LB_NM=null,F_LB_P=null,F_LB_T=0;
+function fSessIn(){try{return localStorage.getItem("fg_gsess")==="1"}catch(e){return false}}
+function fEnv(tries){tries=tries==null?3:tries;return vEnv().catch(function(e){var c=String(e&&e.code||"").replace("firestore/","");if(c==="signin"&&fSessIn()&&tries>0)return new Promise(function(r){setTimeout(r,600)}).then(function(){return fEnv(tries-1)});throw e})}
+function fNmKey(s){return String(s||"").trim().toLowerCase()}
+function fLbGet(nm){var k=fNmKey(nm);if(!k||!F_LB_NM)return null;var v=F_LB_NM[k];return v&&v!=="*"?v:null}
+function fLbEnsure(){if(FQ.demo)return Promise.resolve(null);if(F_LB_NM&&Date.now()-F_LB_T<300000)return Promise.resolve(F_LB_NM);if(F_LB_P)return F_LB_P;
+ F_LB_P=fEnv(2).then(function(E){var F=E.F;if(typeof F.getDocs!=="function")return null;
+  var q=typeof F.limit==="function"&&typeof F.query==="function"?F.query(F.collection(E.db,"leaderboard"),F.limit(250)):F.collection(E.db,"leaderboard");
+  return vTmo(F.getDocs(q),15000).then(function(s){var map=Object.create(null);
+   s.forEach(function(d){var x=d.data(),k=fNmKey(x&&x.n),u=String(d.id||"");if(!k||!GURE.test(u))return;
+    if(map[k]&&map[k].uid!==u){map[k]="*";return}
+    map[k]={uid:u,av:Array.isArray(x.av)?x.av:null};
+    if(Array.isArray(x.av)&&!Array.isArray(FQ.av[u]))FQ.av[u]=x.av});
+   F_LB_NM=map;F_LB_T=Date.now();fLbPatchDom();return map})})
+ .catch(function(){return null}).then(function(r){F_LB_P=null;return r});
+ return F_LB_P}
+function fLbPatchDom(){if(!F_LB_NM||typeof chAv!=="function")return;
+ document.querySelectorAll(".jf-av[data-au-nm]").forEach(function(el){
+  var nm=el.getAttribute("data-au-nm")||"",m=fLbGet(nm);if(!m)return;
+  el.removeAttribute("data-au-nm");el.setAttribute("data-a","prof");el.setAttribute("data-gu",m.uid);el.setAttribute("role","button");el.tabIndex=0;el.setAttribute("aria-label","ملف "+nm);
+  el.innerHTML=chAv(m.uid,nm);
+  var card=el.closest(".jf-card"),nb=card&&card.querySelector(".jf-hn b");
+  if(nb&&!nb.getAttribute("data-a")){nb.setAttribute("data-a","prof");nb.setAttribute("data-gu",m.uid)}
+ });
+ document.querySelectorAll(".jf-cu b[data-au-nm]").forEach(function(b){
+  var nm=b.getAttribute("data-au-nm")||"",m=fLbGet(nm);if(!m)return;
+  b.removeAttribute("data-au-nm");b.setAttribute("data-a","prof");b.setAttribute("data-gu",m.uid)
+ })}
 function fMyGu(){return FQ.u&&!FQ.demo&&GURE.test(FQ.u)?FQ.u:""}
 function fMyPid(){var x=window.JID&&JID.myPid?String(JID.myPid()||""):"";return PIDRE.test(x)?x:""}
-function fKey(o){return o&&(o.uid||o.au||"")?String(o.uid||"")+"|"+String(o.au||""):""}
-function fAuthor(o){var self=o&&o.uid===uid(),rs=o&&fRes[fKey(o)]||null,gu=o&&GURE.test(String(o.gu||""))?String(o.gu):(rs&&rs.gu?rs.gu:(self?fMyGu():"")),pid=o&&PIDRE.test(String(o.pid||""))?String(o.pid):(rs&&rs.pid?rs.pid:(self?fMyPid():""));return{gu:gu,pid:pid,fu:o&&o.uid?String(o.uid):"",au:o&&o.au?String(o.au):""}}
-function fAvApply(fu,au,gu){if(!gu||!GURE.test(gu))return;document.querySelectorAll('.jf-av[data-a="prof"]').forEach(function(el){if((fu&&el.dataset.fu===fu)||(!fu&&au&&el.dataset.au===au)){el.dataset.gu=gu;if(!el.querySelector(".jf-cha")&&typeof chAv==="function"){el.innerHTML=chAv(gu,au||el.dataset.au||"؟")}else if(typeof chAvEnsure==="function")chAvEnsure(gu)}});if(typeof chAvEnsure==="function")chAvEnsure(gu)}
-function fResolve(fu,au,cb){var k=String(fu||"")+"|"+String(au||"");if(fRes[k]&&fRes[k].gu){cb&&cb(fRes[k]);return Promise.resolve(fRes[k])}if(fResB[k])return fResB[k].then(function(r){cb&&cb(r);return r});
- if(FQ.demo){var dm=Object.keys(DM).filter(function(p){return DM[p][1]===au})[0];var rr=dm?{gu:DM[dm][0],pid:dm}:{gu:"",pid:""};fRes[k]=rr;cb&&cb(rr);return Promise.resolve(rr)}
- var pr=vEnv().then(function(E){var F=E.F;
-  function byStaff(){if(!fu||!UIDRE.test(String(fu)))return Promise.resolve("");return vTmo(F.getDoc(F.doc(E.db,"fstaff",String(fu))),10000).then(function(s){var d=s.exists()&&s.data();return d&&GURE.test(String(d.uid||""))?String(d.uid):""}).catch(function(){return""})}
-  function byName(){if(!au||!F.getDocs||!F.query||!F.where)return Promise.resolve(null);var lim=typeof F.limit==="function"?F.limit(1):null,args=[F.collection(E.db,"leaderboard"),F.where("n","==",String(au))];if(lim)args.push(lim);return vTmo(F.getDocs(F.query.apply(F,args)),12000).then(function(s){var hit=null;s.forEach(function(d){if(!hit)hit={uid:String(d.id),lb:d.data()||{}}});return hit}).catch(function(){return null})}
-  return byStaff().then(function(su){if(su){fRes[k]={gu:su,pid:""};fAvApply(fu,au,su);return fRes[k]}
-   return byName().then(function(h){if(h&&GURE.test(h.uid)){if(Array.isArray(h.lb.av)&&!FQ.av[h.uid])FQ.av[h.uid]=h.lb.av;fRes[k]={gu:h.uid,pid:"",lb:h.lb};fAvApply(fu,au,h.uid);return fRes[k]}fRes[k]={gu:"",pid:""};return fRes[k]})})})
- .catch(function(){return{gu:"",pid:""}}).then(function(r){delete fResB[k];if(r&&r.gu)fAvApply(fu,au,r.gu);cb&&cb(r);return r});
- fResB[k]=pr;return pr}
-function fAvH(o){var a=fAuthor(o),nm=o&&o.au||"؟",attr=' data-a="prof" data-gu="'+esc(a.gu)+'" data-pid="'+esc(a.pid)+'" data-fu="'+esc(a.fu)+'" data-au="'+esc(nm)+'" role="button" tabindex="0" aria-label="ملف '+esc(nm)+'"';
- if(!a.gu&&!a.pid&&(a.fu||nm!=="؟")&&!FQ.demo)setTimeout(function(){fResolve(a.fu,nm)},80);
+function fAuthor(o){var self=o&&o.uid===uid(),nm=o&&o.au||"",gu=o&&GURE.test(String(o.gu||""))?String(o.gu):(self?fMyGu():""),pid=o&&PIDRE.test(String(o.pid||""))?String(o.pid):(self?fMyPid():"");if(!gu&&nm){var m=fLbGet(nm);if(m)gu=m.uid}return{gu:gu,pid:pid}}
+function fAvH(o){var a=fAuthor(o),nm=o&&o.au||"؟";if(!a.gu&&!a.pid){if(!FQ.demo)fLbEnsure();return'<span class="jf-av" data-au-nm="'+esc(nm)+'">'+esc(nm.charAt(0))+'</span>'}
+ var attr=' data-a="prof" data-gu="'+esc(a.gu)+'" data-pid="'+esc(a.pid)+'" role="button" tabindex="0" aria-label="ملف '+esc(nm)+'"';
  return'<span class="jf-av"'+attr+'>'+(a.gu&&typeof chAv==="function"?chAv(a.gu,nm):esc(nm.charAt(0)))+'</span>'}
-function fProfAttr(o){var a=fAuthor(o);return' data-a="prof" data-gu="'+esc(a.gu)+'" data-pid="'+esc(a.pid)+'" data-fu="'+esc(a.fu)+'" data-au="'+esc(a.au||"")+'"'}
-function frOpenByUid(gu,pid,fu,au){var n=++frSeq;
- if(FQ.demo){if(pid&&DM[pid]){frFetch(pid);return}var k=Object.keys(DM).filter(function(x){return DM[x][0]===gu||DM[x][1]===au})[0];if(k){frFetch(k);return}toast("ملف هذا اللاعب غير متاح بوضع التجربة");return}
- function openGu(u,knownPid,knownLb){vEnv().then(function(E){var F=E.F;function get(c,id){return vTmo(F.getDoc(F.doc(E.db,c,id)),15000).then(function(s){return s.exists()?s.data():null})}function opt(c,id){return get(c,id).catch(function(){return null})}
-  return Promise.all([knownLb?Promise.resolve(knownLb):get("leaderboard",u),opt("grants",u),opt("players",u),opt("pick",u),knownPid?Promise.resolve({pid:knownPid}):opt("uids",u)]).then(function(r){if(!r[0])throw{code:"none"};var up=r[4]&&(r[4].pid||r[4].id)||knownPid||"";return{pid:PIDRE.test(String(up))?String(up):"—",uid:u,me:E.uid,lb:r[0],g:r[1]||{},pl:r[2],pick:r[3]}})})
-  .then(function(p){if(n!==frSeq)return;frOpen(p)},function(e){if(n!==frSeq)return;var c=String(e&&e.code||"").replace("firestore/","");toast(c==="none"?"لا توجد بيانات ملف لهذا اللاعب":c==="signin"?"سجّل دخولك بكوكل من الإعدادات أولاً":"تعذّر الاتصال، حاول مرة ثانية")})}
- if(pid&&PIDRE.test(pid)){vEnv().then(function(E){var F=E.F;function get(c,id){return vTmo(F.getDoc(F.doc(E.db,c,id)),15000).then(function(s){return s.exists()?s.data():null})}function opt(c,id){return get(c,id).catch(function(){return null})}return get("ids",pid).then(function(m){if(!m||!m.uid)throw{code:"none"};var u=String(m.uid);return Promise.all([get("leaderboard",u),opt("grants",u),opt("players",u),opt("pick",u)]).then(function(r){if(!r[0])throw{code:"none"};return{pid:pid,uid:u,me:E.uid,lb:r[0],g:r[1]||{},pl:r[2],pick:r[3]}})})}).then(function(p){if(n!==frSeq)return;frOpen(p)},function(e){if(n!==frSeq)return;var c=String(e&&e.code||"").replace("firestore/","");toast(c==="none"?"لا يوجد لاعب بهذا الـID":c==="signin"?"سجّل دخولك بكوكل من الإعدادات أولاً":"تعذّر الاتصال، حاول مرة ثانية")});return}
- if(gu&&GURE.test(gu)){openGu(gu,"",null);return}
- toast("جارٍ تحميل الملف…");
- fResolve(fu||"",au||"").then(function(r){if(n!==frSeq)return;if(r&&r.gu){openGu(r.gu,r.pid||"",r.lb||null);return}toast("سجّل دخولك بكوكل لعرض ملف هذا اللاعب")})}
+function fProfAttr(o){var a=fAuthor(o),nm=o&&o.au||"";if(a.gu||a.pid)return' data-a="prof" data-gu="'+esc(a.gu)+'" data-pid="'+esc(a.pid)+'"';return nm?' data-au-nm="'+esc(nm)+'"':""}
+function frOpenByUid(gu,pid){var n=++frSeq;if(FQ.demo){if(pid&&DM[pid]){frFetch(pid);return}var k=Object.keys(DM).filter(function(x){return DM[x][0]===gu})[0];if(k){frFetch(k);return}toast("ملف هذا اللاعب غير متاح بوضع التجربة");return}
+ if(pid&&PIDRE.test(pid)){fEnv(3).then(function(E){var F=E.F;function get(c,id){return vTmo(F.getDoc(F.doc(E.db,c,id)),15000).then(function(s){return s.exists()?s.data():null})}function opt(c,id){return get(c,id).catch(function(){return null})}return get("ids",pid).then(function(m){if(!m||!m.uid)throw{code:"none"};var u=String(m.uid);return Promise.all([get("leaderboard",u),opt("grants",u),opt("players",u),opt("pick",u)]).then(function(r){if(!r[0])throw{code:"none"};return{pid:pid,uid:u,me:E.uid,lb:r[0],g:r[1]||{},pl:r[2],pick:r[3]}})})}).then(function(p){if(n!==frSeq)return;frOpen(p)},function(e){if(n!==frSeq)return;var c=String(e&&e.code||"").replace("firestore/","");toast(c==="none"?"لا يوجد لاعب بهذا الـID":c==="signin"?"سجّل دخولك بكوكل من الإعدادات أولاً":"تعذّر الاتصال، حاول مرة ثانية")});return}
+ if(!gu||!GURE.test(gu)){toast("ملف هذا اللاعب غير متاح لهذا المنشور القديم");return}
+ fEnv(3).then(function(E){var F=E.F;function get(c,id){return vTmo(F.getDoc(F.doc(E.db,c,id)),15000).then(function(s){return s.exists()?s.data():null})}function opt(c,id){return get(c,id).catch(function(){return null})}
+  return Promise.all([get("leaderboard",gu),opt("grants",gu),opt("players",gu),opt("pick",gu),opt("uids",gu)]).then(function(r){if(!r[0])throw{code:"none"};var up=r[4]&&(r[4].pid||r[4].id)||"";return{pid:PIDRE.test(String(up))?String(up):"—",uid:gu,me:E.uid,lb:r[0],g:r[1]||{},pl:r[2],pick:r[3]}})})
+ .then(function(p){if(n!==frSeq)return;frOpen(p)},function(e){if(n!==frSeq)return;var c=String(e&&e.code||"").replace("firestore/","");toast(c==="none"?"لا توجد بيانات ملف لهذا اللاعب":c==="signin"?"سجّل دخولك بكوكل من الإعدادات أولاً":"تعذّر الاتصال، حاول مرة ثانية")})}
 function cardH(p,full){var h='<article class="jf-card jf-g'+(full?" jf-fullc":"")+'" data-id="'+p.id+'"><div class="jf-hd">'+fAvH(p)+'<div class="jf-hn"><b'+fProfAttr(p)+'>'+esc(p.au)+badge(p.uid)+'</b><time>'+ago(p.ts)+(p.pn?' · '+IC.pin+' مثبّت':"")+(p.lc?' · '+IC.lock+' مقفل':"")+'</time></div>'+(isMod()?'<button class="jf-more jf-mdb" data-a="mod" aria-label="إشراف">'+IC.sh+'</button>':"")+(full?"":'<button class="jf-more" data-a="op" aria-label="خيارات المنشور / فتح المنشور">'+IC.dots+'</button>')+'</div>';
  if(p.tx)h+='<p class="jf-tx">'+esc(p.tx)+'</p>';
  if(p.m)h+='<div class="jf-md ld" data-mid="'+p.m.k+'" data-t="'+p.m.t+'"></div>';
@@ -15868,7 +15882,7 @@ function replyForm(w){var s=w.querySelector(":scope>.jf-rfs");if(s.firstChild){s
 function openPg(p){var g=$("#jfpg"),b=$("#jfpgb");if(!g||!b)return;b.innerHTML='<div class="jf jf-fl">'+cardH(p,true)+'</div>';g.dataset.id=p.id;g.classList.add("on");b.scrollTop=0;hydrate(b);anim(b)}
 function closePg(){var g=$("#jfpg");if(!g||!g.classList.contains("on"))return;g.classList.remove("on");var p=find(g.dataset.id),old=p&&$('.jf-list .jf-card[data-id="'+p.id+'"]');if(old){var t=document.createElement("div");t.innerHTML=cardH(p);var n=t.firstChild;old.replaceWith(n);hydrate(n);anim(n)}}
 function onClick(e){var t=e.target.closest("[data-a]");if(!t)return;var a=t.dataset.a,c=t.closest(".jf-card"),p=c&&find(c.dataset.id),w=t.closest(".jf-cw");
- if(a==="prof"){frOpenByUid(t.dataset.gu||"",t.dataset.pid||"",t.dataset.fu||"",t.dataset.au||"");return}
+ if(a==="prof"){frOpenByUid(t.dataset.gu||"",t.dataset.pid||"");return}
  if(a==="vdl"){if(p&&p.m)vGet(p);return}
  if(a==="lk")react(c,p,1);else if(a==="dl")react(c,p,-1);else if(a==="vt")vote(c,p,+t.dataset.i);
  else if(a==="cm"){var m=$(".jf-cm",c),o=m.classList.toggle("on");t.setAttribute("aria-expanded",o);if(o)setTimeout(function(){var i=$(".jf-ci",c);i&&i.focus({preventScroll:true})},380)}
