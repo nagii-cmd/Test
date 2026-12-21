@@ -3,8 +3,8 @@
 ╔════════════════════════════════════════════════════════════╗
 ║  ZAR — بروتوكول الإصدار / VERSION PROTOCOL  (اقرأه أولاً)  ║
 ╚════════════════════════════════════════════════════════════╝
-ZAR_VERSION=1.6.23
-JALSA_VERSION=1.6.23  (سطر توافق: حتى تلتقط النسخ القديمة المثبتة التحديث)
+ZAR_VERSION=1.6.24
+JALSA_VERSION=1.6.24  (سطر توافق: حتى تلتقط النسخ القديمة المثبتة التحديث)
 
 نظام الإصدار: MAJOR.MINOR.PATCH (ثلاثة أرقام صحيحة، بدون أصفار بادئة).
   PATCH (1.2.0 → 1.2.1): إصلاح أخطاء أو تعديل صغير.
@@ -3434,7 +3434,7 @@ else{const g=s.g,to=new V3(g.position.x+Math.sin(g.rotation.y)*.4,2.2,g.position
 {const d=((arA-ar.rotation.y+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;if(ar.visible&&Math.abs(d)>.003)_mv=1;ar.rotation.y+=d*K(.12);ar.position.y=1.66;}
 if(room&&G&&now-lastYw>130){const yy=+Math.max(-1,Math.min(1,yawO*.8)).toFixed(2),pp=+(-pitO*.8).toFixed(2);if(Math.abs(yy-sy)>.04||Math.abs(pp-sp)>.04){sy=yy;sp=pp;lastYw=now;room.presence({yw:yy,pt:pp})}}{const mq=G&&G.hp&&G.hp.md;TBL.visible=!(mq==="d"||mq==="j"||mq==="z"||mq==="v"||mq==="n"||mq==="x")}tdraw(now);if(window.__rt)__rt(t,dt);lamp.intensity=(window.__rtL||1);if(!(window.CRT&&CRT.on)&&!window.__jcwOn&&__shDirty(window.CIN&&CIN.on&&CIN.sc?CIN.sc:S,cam))R.shadowMap.needsUpdate=true;loop._mv=_mv;loop._mh=_mh;shakeUpd(now);if(!window.__jcwOn)R.render(window.CIN&&CIN.on&&CIN.sc?CIN.sc:S,cam);if(window.ZYT)ZYT.pos();if(J3.hid)J3.show()})();
 // ---- multiplayer
-const VER="1.6.23",VK={};let name=(()=>{try{return(localStorage.getItem("fg_name")||"").slice(0,12)}catch(e){return""}})(),hadHost=false,lastKey="",scored=-1,cur=null,isHost=false,code="",seed=0,adv=false,tG=0,tQ=0,tS=0,seen={},drank={},deadVis={},lastR="",fRdy=false,tR=0,gseed=null,lobT=0,kicked=false,pend=null,FE=0,WL=null,tE=0,lastRl=null,exs="",qx=null;
+const VER="1.6.24",VK={};let name=(()=>{try{return(localStorage.getItem("fg_name")||"").slice(0,12)}catch(e){return""}})(),hadHost=false,lastKey="",scored=-1,cur=null,isHost=false,code="",seed=0,adv=false,tG=0,tQ=0,tS=0,seen={},drank={},deadVis={},lastR="",fRdy=false,tR=0,gseed=null,lobT=0,kicked=false,pend=null,FE=0,WL=null,tE=0,lastRl=null,exs="",qx=null;
 let gT0=0,aloneT=0,endS=0,lastPN=0,wDone=-1,wPen=-1,wAcc=0,wTk=0,wBusy=0;
 const GEL=()=>gT0?performance.now()-gT0:0,gdone=hp=>GEL()>=hp.gt*1000-2000;
 function endLow(pl,hp,alive,now){if(!(hp.n0>=2&&alive.length<=1)){aloneT=0;return false}if(pl.length>=2)return true;if(!aloneT)aloneT=now;return now-aloneT>12000}
@@ -13856,11 +13856,11 @@ function gpFriends(){var m={},l=[];Object.keys(FQ.in).forEach(function(u){var x=
  for(var u in m)if(!FQ.bl[u])l.push({u:u,n:String(m[u]||"لاعب")});return l.sort(function(a,b){return a.n.localeCompare(b.n)})}
 function gpClose(){if(!GP)return;try{document.activeElement.blur()}catch(e){}GP.el.remove();GP=null}
 function gpHave(){var g=GP&&GP.add&&FQ.grp[GP.add];return g?g.m.slice():[FQ.u]}
-function gpSync(){var n=Object.keys(GP.sel).length,h=gpHave().length;$(".jf-gpc",GP.el).textContent=(n+h)+" / "+GP_MAX+" "+chT("أعضاء","members");$(".jf-gpok",GP.el).disabled=GP.busy||n<(GP.add?1:GP_MIN);}
-function gpDraw(){if(!GP)return;var cur=gpHave(),all=gpFriends().filter(function(f){return cur.indexOf(f.u)<0}),have={};all.forEach(function(f){have[f.u]=1});for(var k in GP.sel)if(!have[k])delete GP.sel[k];
+function gpSync(){if(!GP)return;var n=Object.keys(GP.sel).length,h=GP.busy&&GP.base!=null?GP.base:gpHave().length;$(".jf-gpc",GP.el).textContent=(n+h)+" / "+GP_MAX+" "+chT("أعضاء","members");$(".jf-gpok",GP.el).disabled=GP.busy||n<(GP.add?1:GP_MIN);}
+function gpDraw(){if(!GP)return;if(GP.busy){gpSync();return}var cur=gpHave(),all=gpFriends().filter(function(f){return cur.indexOf(f.u)<0}),have={};all.forEach(function(f){have[f.u]=1});for(var k in GP.sel)if(!have[k])delete GP.sel[k];
  var q=$(".jf-gps",GP.el).value.trim().toLowerCase(),l=all.filter(function(f){return f.n.toLowerCase().indexOf(q)>=0});
  $(".jf-gpl",GP.el).innerHTML=l.length?l.map(function(f){var on=!!GP.sel[f.u];return'<div class="jf-gpr" role="checkbox" tabindex="0" aria-checked="'+on+'" data-u="'+esc(f.u)+'">'+chAv(f.u,f.n)+'<b data-nt><bdi>'+esc(f.n)+'</bdi></b><s aria-hidden="true"></s></div>'}).join(""):'<div class="jf-gpe">'+(all.length?chT("لا توجد نتائج","No results"):(GP.add&&gpFriends().length?chT("كل أصدقائك بالكروب","All your friends are in the group"):chT("ما عندك أصدقاء بعد","No friends yet")))+'</div>';gpSync()}
-function gpPick(e){var b=e.target.closest(".jf-gpr");if(!b)return;var u=b.dataset.u;
+function gpPick(e){if(!GP||GP.busy)return;var b=e.target.closest(".jf-gpr");if(!b)return;var u=b.dataset.u;
  if(GP.sel[u])delete GP.sel[u];else{if(Object.keys(GP.sel).length>=GP_MAX-gpHave().length){toast(chT("وصلت الحد الأقصى","Member limit reached"));return}GP.sel[u]=1}
  b.setAttribute("aria-checked",!!GP.sel[u]);gpSync()}
 function gpOpen(add){add=typeof add==="string"?add:"";frMenu(false);gpClose();
@@ -13892,9 +13892,9 @@ function gpCreate(){var p=GP;if(!p||p.busy)return;var sel=gpFriends().filter(fun
  var g={o:FQ.u,m:[FQ.u],pend:[],n:{},t:ntm()};g.n[FQ.u]=String(me()).slice(0,12);sel.forEach(function(f){g.m.push(f.u);g.n[f.u]=String(f.n||"لاعب").slice(0,12)});
  function done(id){g.id=id;FQ.grp[id]=g;if(GP===p)gpClose();frDraw()}
  if(FQ.demo){var gid="g"+rid();done(gid);sel.forEach(function(f,i){setTimeout(function(){frBotSay("g:"+gid,f.u,BOT_THX)},500*(i+1))});return}
- p.busy=1;gpSync();
+ p.base=gpHave().length;p.busy=1;gpSync();
  vEnv().then(function(E){var F=E.F,r=F.doc(F.collection(E.db,"grp"));return vTmo(F.setDoc(r,g),15000).then(function(){done(r.id)})})
- .catch(function(e){console.warn("[ZAR grp]",e);p.busy=0;if(GP===p)gpSync();chErr(e)})}
+ .catch(function(e){console.warn("[ZAR grp]",e);p.busy=0;delete p.base;if(GP===p)gpDraw();if(String(e&&e.code||"").replace("firestore/","")==="permission-denied")toast(chT("إنشاء الكروب غير مسموح (حدّث قواعد Firebase)","Creating group denied (update Firebase rules)"));else chErr(e)})}
 /* ---- معلومات الكروب: الأعضاء + بحث + إضافة عضو ---- */
 var GM=null;
 var GM_CROWN='<svg class="jf-gmc" viewBox="0 0 24 24" role="img" aria-label="owner"><path d="M3 7.5l4.8 3.8L12 4.5l4.2 6.8L21 7.5 19.2 17H4.8zM5 18.6h14V21H5z"/></svg>';
@@ -13966,9 +13966,9 @@ function gpAdd(){var p=GP;if(!p||p.busy)return;var g=FQ.grp[p.add];if(!g){gpClos
  if(m.length+pd.length>GP_MAX){toast(chT("وصلت الحد الأقصى","Member limit reached"));return}
  function done(){FQ.grp[g.id]=Object.assign({},FQ.grp[g.id]||g,{m:m,n:n,pend:pd});if(GP===p)gpClose();frDraw();toast(chT("تمت الإضافة","Added"))}
  if(FQ.demo){done();sel.forEach(function(f,i){setTimeout(function(){frBotSay("g:"+g.id,f.u,BOT_THX)},500*(i+1))});return}
- p.busy=1;gpSync();
+ p.base=g.m.length;p.busy=1;gpSync();
  vEnv().then(function(E){var F=E.F,d={m:F.arrayUnion.apply(F,selU)};var rmP=selU.filter(function(u){return gp.indexOf(u)>=0});if(rmP.length)d.pend=F.arrayRemove.apply(F,rmP);sel.forEach(function(f){d["n."+f.u]=String(f.n||"لاعب").slice(0,12)});return vTmo(F.updateDoc(F.doc(E.db,"grp",g.id),d),15000).then(function(){return Promise.all(sel.map(function(f){return vTmo(F.addDoc(F.collection(E.db,"grp",g.id,"m"),{f:E.uid,x:"zar-gadd:"+f.u+"|"+String(f.n||"لاعب").slice(0,12),t:ntm(),fn:String(chCallMyName()||"لاعب").slice(0,12)}),15000).catch(function(e){console.warn("[ZAR grp add notice]",e)})}))}).then(done)})
- .catch(function(e){console.warn("[ZAR grp add]",e);p.busy=0;if(GP===p)gpSync();chErr(e)})}
+ .catch(function(e){console.warn("[ZAR grp add]",e);p.busy=0;delete p.base;if(GP===p)gpDraw();if(String(e&&e.code||"").replace("firestore/","")==="permission-denied")toast(chT("إضافة العضو غير مسموحة (حدّث قواعد Firebase)","Adding member denied (update Firebase rules)"));else chErr(e)})}
 function gpTime(t){var d=new Date(t),h=d.getHours();function z(v){return(v<10?"0":"")+v}var tm=(h%12||12)+":"+z(d.getMinutes())+" "+(h<12?"AM":"PM");/* التاريخ يظهر فقط بعد مرور 24 ساعة من الإرسال */if(ntm()-d.getTime()<864e5)return tm;return z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+" "+tm}
 /* ---- المراسلة بين الأصدقاء: dm/{uidA_uidB}/m ‏(f المرسل، x النص، t الوقت). المستمع يعمل فقط والشاشة مفتوحة ---- */
 var CH=null,chDemo={};
